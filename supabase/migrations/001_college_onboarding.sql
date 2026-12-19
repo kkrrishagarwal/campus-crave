@@ -1,4 +1,4 @@
--- CampusCrave College-Based Onboarding, Discovery & Delivery Address Schema
+-- OROVA College-Based Onboarding, Discovery & Delivery Address Schema
 -- Includes Row Level Security (RLS) so users can only access their own private data.
 
 create table if not exists public.colleges (

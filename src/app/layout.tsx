@@ -3,7 +3,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CampusCrave — Indian College Food Delivery",
+  title: "OROVA — Good food. Great company.",
   description:
     "Reliable campus food ordering prototype for hostel deliveries, night canteens, and student favorites.",
 };

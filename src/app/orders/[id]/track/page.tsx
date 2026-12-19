@@ -92,7 +92,7 @@ export default function OrderTrackingPage({
 
     let channel: BroadcastChannel | null = null;
     if (typeof BroadcastChannel !== "undefined") {
-      channel = new BroadcastChannel("campus-crave-sim-sync");
+      channel = new BroadcastChannel("orova-sim-sync");
       channel.onmessage = () => {
         setNowMs(Date.now());
       };

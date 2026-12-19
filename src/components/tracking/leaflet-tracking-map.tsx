@@ -47,7 +47,7 @@ function FitBoundsController({
 
 function createPinIcon(color: string, label: string) {
   return L.divIcon({
-    className: "campus-crave-map-pin",
+    className: "orova-map-pin",
     html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:${color};border:2.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.35);color:#fff;font-size:11px;font-weight:700;">${label}</div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
@@ -56,7 +56,7 @@ function createPinIcon(color: string, label: string) {
 
 function createRiderIcon(bearingDeg: number) {
   return L.divIcon({
-    className: "campus-crave-rider-pin",
+    className: "orova-rider-pin",
     html: `<div style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9999px;background:rgba(14,165,233,0.22);border:2px solid #0284c7;box-shadow:0 2px 8px rgba(0,0,0,0.35);">
       <svg width="18" height="18" viewBox="0 0 24 24" style="transform:rotate(${Math.round(bearingDeg)}deg);transition:transform 300ms linear;">
         <polygon points="12,2 19,20 12,16 5,20" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>

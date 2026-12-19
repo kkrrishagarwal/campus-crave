@@ -65,7 +65,7 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
             <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <UtensilsCrossed className="h-4 w-4" />
             </span>
-            <span className="hidden sm:inline">CampusCrave</span>
+            <span className="hidden sm:inline">OROVA</span>
           </Link>
 
           {hasHydrated && selectedCollege ? (

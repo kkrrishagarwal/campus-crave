@@ -127,7 +127,7 @@ export function HomeDiscoveryClient({
               </select>
             </div>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Discover campus kitchens, delivered to your block.
+              OROVA — Good food. Great company.
             </h1>
             <p className="text-sm text-muted-foreground sm:text-base">
               Search 12 fictional campus eateries and 60+ dishes across hostels,

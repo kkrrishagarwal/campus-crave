@@ -171,7 +171,7 @@ export default function LoginPage() {
         </form>
 
         <CardFooter className="justify-center border-t pt-4 text-sm text-muted-foreground">
-          New to CampusCrave?{" "}
+          New to OROVA?{" "}
           <Link href="/signup" className="ml-1 font-semibold text-primary hover:underline">
             Create an account
           </Link>

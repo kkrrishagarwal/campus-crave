@@ -25,7 +25,7 @@
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3"
   },
-  "name": "campus-crave",
+  "name": "orova",
   "version": "0.1.0",
   "private": true,
   "scripts": {

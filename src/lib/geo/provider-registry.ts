@@ -87,7 +87,7 @@ export async function searchIndianLocations(
       fallbackUsed: true,
       fallbackReason: `${provider.name} unavailable (${err instanceof Error ? err.message : "network error"}); using Indian city presets.`,
       cached: false,
-      attribution: "CampusCrave Indian City Presets (Fallback)",
+      attribution: "OROVA Indian City Presets (Fallback)",
     };
   }
 
@@ -100,7 +100,7 @@ export async function searchIndianLocations(
     fallbackReason:
       reason ?? "No live results returned; using Indian city presets.",
     cached: false,
-    attribution: "CampusCrave Indian City Presets (Fallback)",
+    attribution: "OROVA Indian City Presets (Fallback)",
   };
 }
 
@@ -141,7 +141,7 @@ export async function reverseGeocodeIndianLocation(
       fallbackUsed: true,
       fallbackReason: `${provider.name} reverse geocode failed (${err instanceof Error ? err.message : "network error"}); using nearest Indian city preset.`,
       cached: false,
-      attribution: "CampusCrave Indian City Presets (Fallback)",
+      attribution: "OROVA Indian City Presets (Fallback)",
     };
   }
 
@@ -154,7 +154,7 @@ export async function reverseGeocodeIndianLocation(
     fallbackReason:
       reason ?? "Reverse geocode returned empty; using nearest preset.",
     cached: false,
-    attribution: "CampusCrave Indian City Presets (Fallback)",
+    attribution: "OROVA Indian City Presets (Fallback)",
   };
 }
 

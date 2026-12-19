@@ -13,7 +13,7 @@ interface SafeImageProps {
 export function SafeImage({
   src,
   alt,
-  fallbackSubtitle = "CampusCrave",
+  fallbackSubtitle = "OROVA",
   className,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);

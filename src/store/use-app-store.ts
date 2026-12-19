@@ -37,7 +37,7 @@ import type {
 
 export { PLATFORM_FEE };
 
-const SIM_CHANNEL_NAME = "campus-crave-sim-sync";
+const SIM_CHANNEL_NAME = "orova-sim-sync";
 
 function broadcastSimulationSync(orderId: string) {
   if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") {
@@ -728,7 +728,7 @@ export const useAppStore = create<AppState>()(
         }),
     }),
     {
-      name: "campus-crave-storage",
+      name: "orova-storage",
       storage: createJSONStorage(() => createSafeLocalStorage()),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);

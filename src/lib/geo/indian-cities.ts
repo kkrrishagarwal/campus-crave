@@ -12,7 +12,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 12.9352,
     lng: 77.6245,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-bom-powai",
@@ -25,7 +25,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 19.1334,
     lng: 72.9133,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-del-hauz-khas",
@@ -38,7 +38,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 28.545,
     lng: 77.1926,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-hyd-gachibowli",
@@ -51,7 +51,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 17.4455,
     lng: 78.3489,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-maa-guindy",
@@ -64,7 +64,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 13.0068,
     lng: 80.2206,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-pnq-shivajinagar",
@@ -77,7 +77,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 18.5308,
     lng: 73.8475,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-kgp-campus",
@@ -90,7 +90,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 22.3149,
     lng: 87.3105,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
   {
     id: "loc-pilani-campus",
@@ -103,7 +103,7 @@ export const INDIA_PRESET_LOCATIONS: LocationRecord[] = [
     lat: 28.3639,
     lng: 75.587,
     source: "preset",
-    attribution: "CampusCrave Indian City Preset",
+    attribution: "OROVA Indian City Preset",
   },
 ];
 

@@ -1,4 +1,4 @@
-# CampusCrave — College Food Delivery Foundation
+# OROVA — Good food. Great company.
 
 An original Indian college-focused food delivery prototype built with Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui-style primitives, Lucide React, Zustand, Zod, and optional Supabase integration with automatic local demo-mode fallback.
 

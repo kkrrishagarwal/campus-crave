@@ -163,7 +163,7 @@ export function NearbyRealRestaurants() {
         <Card>
           <CardContent className="p-5 text-sm text-muted-foreground">
             No live nearby restaurants returned within {discoveryRadiusKm} km.
-            Try increasing the discovery radius or check CampusCrave
+            Try increasing the discovery radius or check OROVA
             demonstration restaurants below.
           </CardContent>
         </Card>

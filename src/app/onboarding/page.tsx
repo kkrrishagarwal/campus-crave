@@ -191,7 +191,7 @@ export default function OnboardingPage() {
               <GraduationCap className="h-6 w-6" />
             </div>
             <CardTitle className="text-2xl">
-              Welcome to CampusCrave{authUser ? `, ${authUser.fullName}` : ""}!
+              Welcome to OROVA{authUser ? `, ${authUser.fullName}` : ""}!
             </CardTitle>
             <CardDescription>
               Let&apos;s set up your college campus so we can discover nearby
