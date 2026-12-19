@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { GraduationCap, Home, MapPin, RotateCcw, Save, Trash2 } from "lucide-react";
+import { ClipboardList, GraduationCap, Home, MapPin, RotateCcw, Save, Trash2 } from "lucide-react";
+import { StatusBadge } from "@/components/common/status-badge";
+import { formatDateTime, formatINR } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +35,7 @@ export default function ProfilePage() {
   const setDiscoveryRadiusKm = useAppStore((s) => s.setDiscoveryRadiusKm);
   const savedAddresses = useAppStore((s) => s.savedAddresses);
   const deleteAddress = useAppStore((s) => s.deleteAddress);
+  const orders = useAppStore((s) => s.orders);
 
   const [form, setForm] = useState(profile);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -239,6 +242,49 @@ export default function ProfilePage() {
               >
                 <Trash2 className="h-3.5 w-3.5 text-muted-foreground hover:text-destructive" />
               </Button>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* Recent Orders Preview */}
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <ClipboardList className="h-5 w-5 text-primary" />
+              Recent Orders ({orders.length})
+            </CardTitle>
+            <CardDescription>
+              Track active deliveries or view past receipts
+            </CardDescription>
+          </div>
+          <Link href="/orders">
+            <Button variant="outline" size="sm">
+              View All Orders
+            </Button>
+          </Link>
+        </CardHeader>
+        <CardContent className="space-y-2.5 text-xs">
+          {orders.slice(0, 3).map((ord) => (
+            <div
+              key={ord.id}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
+            >
+              <div>
+                <p className="font-semibold text-sm">{ord.restaurantName}</p>
+                <p className="text-muted-foreground">
+                  {ord.id} • {formatDateTime(ord.createdAt)} • {formatINR(ord.total)}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <StatusBadge status={ord.status} />
+                <Link href={`/orders/${ord.id}/track`}>
+                  <Button size="sm" variant="secondary">
+                    Track
+                  </Button>
+                </Link>
+              </div>
             </div>
           ))}
         </CardContent>

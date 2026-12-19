@@ -4,15 +4,15 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  ClipboardList,
+  Compass,
   GraduationCap,
+  Layers,
   LogIn,
   LogOut,
   ShoppingBag,
-  Store,
+  Tag,
   User,
   Users,
-  UtensilsCrossed,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,7 +37,6 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
     s.cart.reduce((sum, item) => sum + item.quantity, 0)
   );
 
-  // Sync server session cookie on mount
   useEffect(() => {
     fetch("/api/auth/session")
       .then((r) => (r.ok ? r.json() : null))
@@ -50,29 +49,34 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
   }, [setAuthUser]);
 
   const navLinks = [
-    { href: "/", label: "Home", icon: UtensilsCrossed },
-    { href: "/restaurants", label: "Restaurants", icon: Store },
-    { href: "/squad", label: "Squad Pay", icon: Users },
-    { href: "/orders", label: "Orders", icon: ClipboardList },
+    { href: "/", label: "Discover", icon: Compass },
+    { href: "/squad", label: "Squad", icon: Users },
+    { href: "/batch", label: "Batch", icon: Layers },
+    { href: "/offers", label: "Offers", icon: Tag },
     { href: "/profile", label: "Profile", icon: User },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg shrink-0">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <UtensilsCrossed className="h-4 w-4" />
+        <div className="flex items-center gap-3 min-w-0">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-background font-bold text-sm tracking-tight">
+              O
             </span>
-            <span className="hidden sm:inline">OROVA</span>
+            <div className="hidden sm:flex flex-col leading-none">
+              <span className="font-bold text-base tracking-wider">OROVA</span>
+              <span className="text-[10px] text-muted-foreground">
+                Good food. Great company.
+              </span>
+            </div>
           </Link>
 
           {hasHydrated && selectedCollege ? (
             <Link
               href="/onboarding"
               title="Change college campus"
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-2.5 py-1 text-xs font-medium hover:border-primary transition-colors truncate max-w-[240px]"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs font-medium hover:border-primary transition-colors truncate max-w-[220px]"
             >
               <GraduationCap className="h-3.5 w-3.5 shrink-0 text-primary" />
               <span className="truncate">
@@ -95,7 +99,7 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
             const Icon = link.icon;
             const isActive =
               link.href === "/"
-                ? pathname === "/"
+                ? pathname === "/" || pathname.startsWith("/restaurants")
                 : pathname.startsWith(link.href);
 
             return (
@@ -103,10 +107,10 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-2 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
                   isActive
-                    ? "bg-secondary text-foreground"
-                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -118,14 +122,13 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
           <Link
             href="/cart"
             className={cn(
-              "flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-medium transition-colors",
+              "ml-1 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors",
               pathname.startsWith("/cart")
                 ? "border-primary bg-primary/10 text-primary"
-                : "hover:bg-secondary"
+                : "bg-card hover:bg-secondary/60"
             )}
           >
             <ShoppingBag className="h-4 w-4" />
-            <span className="hidden sm:inline">Cart</span>
             <Badge variant="default" className="px-1.5 py-0 text-xs">
               {hasHydrated ? cartCount : 0}
             </Badge>
@@ -148,7 +151,12 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
             </Button>
           ) : (
             <Link href="/login">
-              <Button type="button" variant="outline" size="sm" className="gap-1 text-xs">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="gap-1 text-xs"
+              >
                 <LogIn className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Login</span>
               </Button>

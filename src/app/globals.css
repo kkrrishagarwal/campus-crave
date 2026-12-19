@@ -4,26 +4,27 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 24 95% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 24 95% 53%;
-    --radius: 0.5rem;
+    /* OROVA Design System: Warm Ivory, Deep Charcoal, Subtle Terracotta */
+    --background: 40 33% 97%;
+    --foreground: 24 10% 10%;
+    --card: 40 25% 99%;
+    --card-foreground: 24 10% 10%;
+    --popover: 40 25% 99%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 15 52% 50%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 36 22% 92%;
+    --secondary-foreground: 24 10% 14%;
+    --muted: 36 18% 93%;
+    --muted-foreground: 24 8% 42%;
+    --accent: 20 45% 92%;
+    --accent-foreground: 15 52% 38%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 98%;
+    --border: 35 18% 87%;
+    --input: 35 18% 85%;
+    --ring: 15 52% 50%;
+    --radius: 0.75rem;
   }
 
   * {
@@ -31,6 +32,6 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary;
   }
 }

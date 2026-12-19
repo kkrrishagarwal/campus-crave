@@ -3,9 +3,9 @@ import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OROVA — What's the plan? OROVA tonight.",
+  title: "OROVA — Good food. Great company.",
   description:
-    "Reliable campus food ordering prototype for hostel deliveries, night canteens, and student favorites.",
+    "Good food. Great company. Student-focused food discovery, Squad Pay, and Batch Delivery.",
 };
 
 export default function RootLayout({

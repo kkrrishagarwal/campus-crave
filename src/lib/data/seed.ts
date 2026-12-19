@@ -542,7 +542,7 @@ export const DEFAULT_STUDENT_PROFILE: StudentProfile = {
   fullName: "Aarav Sharma",
   email: "aarav.sharma@campus.edu.in",
   phone: "9876543210",
-  collegeName: "National Institute of Technology",
+  collegeName: "Indian Institute of Technology Bombay",
   hostelOrBlock: "Hostel 4 (Himalaya Bhavan)",
   roomNumber: "B-204",
   rollNumber: "22CS1042",

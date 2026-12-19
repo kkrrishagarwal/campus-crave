@@ -130,8 +130,7 @@ export function HomeDiscoveryClient({
               OROVA — What's the plan? OROVA tonight.
             </h1>
             <p className="text-sm text-muted-foreground sm:text-base">
-              Search 12 fictional campus eateries and 60+ dishes across hostels,
-              academic quads, and late-night canteens.
+              Discover real nearby Indian restaurants around your college campus, or explore Squad Pay and Batch Delivery with friends.
             </p>
           </div>
 
@@ -371,7 +370,7 @@ export function HomeDiscoveryClient({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">
-              Popular Restaurants
+              Popular Sample Kitchens (Demo)
             </h2>
             <p className="text-sm text-muted-foreground">
               Most ordered kitchens near {selectedLocation}
@@ -394,7 +393,7 @@ export function HomeDiscoveryClient({
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
           <h2 className="text-2xl font-bold tracking-tight">
-            Recommended for Students
+            Recommended Sample Kitchens (Demo)
           </h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -408,7 +407,7 @@ export function HomeDiscoveryClient({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold tracking-tight">
-              Top-Rated Kitchens
+              Top-Rated Sample Kitchens (Demo)
             </h2>
             <p className="text-sm text-muted-foreground">
               Highest student ratings ({formatINR(110)}–{formatINR(420)} for two)

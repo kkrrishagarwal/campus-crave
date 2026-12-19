@@ -244,9 +244,21 @@ export const useAppStore = create<AppState>()(
         }));
       },
 
-      selectedLocation: CAMPUS_LOCATIONS[0],
+      selectedLocation: `${VERIFIED_COLLEGES[0].shortName} — ${VERIFIED_COLLEGES[0].campuses[0].campusName}`,
       setSelectedLocation: (location) => set({ selectedLocation: location }),
-      selectedLocationRecord: INDIA_PRESET_LOCATIONS[0],
+      selectedLocationRecord: {
+        id: VERIFIED_COLLEGES[0].campuses[0].id,
+        label: `${VERIFIED_COLLEGES[0].shortName} (${VERIFIED_COLLEGES[0].campuses[0].campusName})`,
+        formattedAddress: VERIFIED_COLLEGES[0].campuses[0].fullAddress,
+        city: VERIFIED_COLLEGES[0].campuses[0].city,
+        state: VERIFIED_COLLEGES[0].campuses[0].state,
+        pincode: VERIFIED_COLLEGES[0].campuses[0].pincode,
+        country: "India",
+        lat: VERIFIED_COLLEGES[0].campuses[0].lat,
+        lng: VERIFIED_COLLEGES[0].campuses[0].lng,
+        source: "preset",
+        attribution: "Selected College Campus",
+      },
       setSelectedLocationRecord: (loc) =>
         set({ selectedLocationRecord: loc, selectedLocation: loc.label }),
       preferredProvider: "mappls",
@@ -714,8 +726,20 @@ export const useAppStore = create<AppState>()(
 
       resetDemoData: () =>
         set({
-          selectedLocation: CAMPUS_LOCATIONS[0],
-          selectedLocationRecord: INDIA_PRESET_LOCATIONS[0],
+          selectedLocation: `${VERIFIED_COLLEGES[0].shortName} — ${VERIFIED_COLLEGES[0].campuses[0].campusName}`,
+          selectedLocationRecord: {
+        id: VERIFIED_COLLEGES[0].campuses[0].id,
+        label: `${VERIFIED_COLLEGES[0].shortName} (${VERIFIED_COLLEGES[0].campuses[0].campusName})`,
+        formattedAddress: VERIFIED_COLLEGES[0].campuses[0].fullAddress,
+        city: VERIFIED_COLLEGES[0].campuses[0].city,
+        state: VERIFIED_COLLEGES[0].campuses[0].state,
+        pincode: VERIFIED_COLLEGES[0].campuses[0].pincode,
+        country: "India",
+        lat: VERIFIED_COLLEGES[0].campuses[0].lat,
+        lng: VERIFIED_COLLEGES[0].campuses[0].lng,
+        source: "preset",
+        attribution: "Selected College Campus",
+      },
           preferredProvider: "mappls",
           appliedPromoCode: null,
           savedAddresses: DEFAULT_SAVED_ADDRESSES,
