@@ -264,11 +264,22 @@ export const useAppStore = create<AppState>()(
         const phone = supaUser.phone || "";
         const onboardingCompleted = Boolean(profileRow?.onboarding_completed);
 
+        const existingCollege =
+          !isAccountSwitch &&
+          profileRow?.college_id &&
+          get().selectedCollege?.id === profileRow.college_id
+            ? get().selectedCollege
+            : null;
         const college =
           VERIFIED_COLLEGES.find((c) => c.id === profileRow?.college_id) ??
-          null;
+          existingCollege;
         const campus =
           college?.campuses.find((cp) => cp.id === profileRow?.campus_id) ??
+          (!isAccountSwitch &&
+          profileRow?.campus_id &&
+          get().selectedCampus?.id === profileRow.campus_id
+            ? get().selectedCampus
+            : null) ??
           college?.campuses[0] ??
           null;
 

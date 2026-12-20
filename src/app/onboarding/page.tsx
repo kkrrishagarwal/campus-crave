@@ -61,15 +61,20 @@ export default function OnboardingPage() {
   const [colleges, setColleges] = useState<CollegeRecord[]>(VERIFIED_COLLEGES);
   const [searchingColleges, setSearchingColleges] = useState(false);
 
-  const [draftCollege, setDraftCollege] = useState<CollegeRecord>(
-    selectedCollege ?? VERIFIED_COLLEGES[0]
+  const [draftCollege, setDraftCollege] = useState<CollegeRecord | null>(
+    selectedCollege ?? null
   );
-  const [draftCampus, setDraftCampus] = useState<CampusRecord>(
-    selectedCampus ?? VERIFIED_COLLEGES[0].campuses[0]
+  const [draftCampus, setDraftCampus] = useState<CampusRecord | null>(
+    selectedCampus ?? null
   );
   const [draftRadius, setDraftRadius] = useState<DiscoveryRadiusKm>(
     discoveryRadiusKm ?? 3
   );
+
+  // Step 4: Optional map address search
+  const [mapSearchQuery, setMapSearchQuery] = useState("");
+  const [searchingMapPlace, setSearchingMapPlace] = useState(false);
+  const [mapSearchError, setMapSearchError] = useState<string | null>(null);
 
   // Step 5: Delivery address
   const [addressType, setAddressType] = useState<AddressType>("hostel");
@@ -107,7 +112,66 @@ export default function OnboardingPage() {
     return () => window.clearTimeout(timer);
   }, [collegeQuery]);
 
+  const handleUseCustomCollege = async () => {
+    const cleanName = collegeQuery.trim().replace(/[.,;]+$/g, "");
+    if (!cleanName) return;
+
+    const customId = `col-custom-${Date.now()}`;
+    let lat = 28.6692;
+    let lng = 77.4538;
+    let fullAddress = `${cleanName}, India`;
+    let city = "India";
+    let state = "";
+    let pincode = "";
+
+    // Try geocoding the typed college/city name immediately
+    try {
+      const res = await fetch(`/api/geo/search?q=${encodeURIComponent(cleanName)}`);
+      if (res.ok) {
+        const payload = await res.json();
+        const first = payload?.data?.[0];
+        if (first && Number.isFinite(first.lat) && Number.isFinite(first.lng)) {
+          lat = first.lat;
+          lng = first.lng;
+          fullAddress = first.formattedAddress || fullAddress;
+          city = first.city || city;
+          state = first.state || state;
+          pincode = first.pincode || pincode;
+        }
+      }
+    } catch {
+      // User can refine coordinates on the map in Step 4
+    }
+
+    const customCampus: CampusRecord = {
+      id: `camp-custom-${Date.now()}`,
+      collegeId: customId,
+      campusName: "Main Campus",
+      city,
+      state,
+      pincode,
+      fullAddress,
+      lat,
+      lng,
+      source: "manual-pin",
+    };
+
+    const customCollege: CollegeRecord = {
+      id: customId,
+      name: cleanName,
+      shortName: cleanName,
+      universityAffiliation: "Custom Indian Campus",
+      campuses: [customCampus],
+    };
+
+    setDraftCollege(customCollege);
+    setDraftCampus(customCampus);
+    setMapSearchQuery(cleanName);
+    setStep(4);
+  };
+
   const handleAdjustCampusPin = async (lat: number, lng: number) => {
+    if (!draftCampus) return;
     let updatedAddress = draftCampus.fullAddress;
     let updatedCity = draftCampus.city;
     let updatedState = draftCampus.state;
@@ -140,6 +204,38 @@ export default function OnboardingPage() {
     });
   };
 
+  const handleSearchMapPlace = async () => {
+    const q = mapSearchQuery.trim();
+    if (!q || !draftCampus) return;
+    setSearchingMapPlace(true);
+    setMapSearchError(null);
+    try {
+      const res = await fetch(`/api/geo/search?q=${encodeURIComponent(q)}`);
+      const payload = await res.json();
+      const first = payload?.data?.[0];
+      if (!first) {
+        setMapSearchError(
+          "No exact address found. Click directly on the map below to place your campus pin."
+        );
+        return;
+      }
+      setDraftCampus({
+        ...draftCampus,
+        lat: first.lat,
+        lng: first.lng,
+        fullAddress: first.formattedAddress || draftCampus.fullAddress,
+        city: first.city || draftCampus.city,
+        state: first.state || draftCampus.state,
+        pincode: first.pincode || draftCampus.pincode,
+        source: "osm",
+      });
+    } catch {
+      setMapSearchError("Could not search location right now. Click on the map to place your pin.");
+    } finally {
+      setSearchingMapPlace(false);
+    }
+  };
+
   const handleValidateStep5 = () => {
     setAddrError(null);
     const parsed = addressSchema.safeParse({
@@ -157,6 +253,7 @@ export default function OnboardingPage() {
   };
 
   const handleCompleteOnboarding = async () => {
+    if (!draftCollege || !draftCampus) return;
     setSaveError(null);
     setSaving(true);
     try {
@@ -275,7 +372,7 @@ export default function OnboardingPage() {
             <div className="relative">
               <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="e.g. IIT Bombay, BITS Pilani, Christ University, 560029..."
+                placeholder="e.g. IIT Bombay, IMS Ghaziabad, BITS Pilani, 560029..."
                 value={collegeQuery}
                 onChange={(e) => setCollegeQuery(e.target.value)}
                 className="pl-9"
@@ -288,38 +385,81 @@ export default function OnboardingPage() {
               </p>
             ) : null}
 
-            <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
-              {colleges.map((col) => {
-                const isSelected = draftCollege.id === col.id;
-                return (
-                  <button
-                    key={col.id}
-                    type="button"
-                    onClick={() => {
-                      setDraftCollege(col);
-                      setDraftCampus(col.campuses[0]);
-                    }}
-                    className={`w-full rounded-lg border p-3 text-left transition-colors ${
-                      isSelected
-                        ? "border-primary bg-primary/5"
-                        : "hover:border-primary/40"
-                    }`}
-                  >
-                    <p className="font-semibold text-sm">{col.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {col.universityAffiliation} • {col.campuses.length}{" "}
-                      {col.campuses.length === 1 ? "campus" : "campuses"}
-                    </p>
-                  </button>
-                );
-              })}
+            {colleges.length === 0 && !searchingColleges ? (
+              <div className="rounded-lg border border-dashed bg-muted/20 p-4 text-center space-y-3">
+                <p className="text-sm font-medium">
+                  No exact match found for &ldquo;{collegeQuery.trim()}&rdquo;
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  You can add it as your college and pin your campus location on
+                  the map in the next step.
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={handleUseCustomCollege}
+                  className="gap-1.5"
+                >
+                  <MapPin className="h-4 w-4" />
+                  Use &ldquo;{collegeQuery.trim()}&rdquo; &amp; Pin on Map
+                </Button>
+              </div>
+            ) : (
+              <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+                {colleges.map((col) => {
+                  const isSelected = draftCollege?.id === col.id;
+                  return (
+                    <button
+                      key={col.id}
+                      type="button"
+                      onClick={() => {
+                        setDraftCollege(col);
+                        setDraftCampus(col.campuses[0]);
+                      }}
+                      className={`w-full rounded-lg border p-3 text-left transition-colors ${
+                        isSelected
+                          ? "border-primary bg-primary/5 ring-1 ring-primary"
+                          : "hover:border-primary/40"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-semibold text-sm">{col.name}</p>
+                        {isSelected ? (
+                          <Badge className="shrink-0">Selected</Badge>
+                        ) : null}
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        {col.universityAffiliation} • {col.campuses.length}{" "}
+                        {col.campuses.length === 1 ? "campus" : "campuses"}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="rounded-md bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+              {draftCollege ? (
+                <span>
+                  Selected college:{" "}
+                  <strong className="text-foreground">
+                    {draftCollege.name}
+                  </strong>
+                </span>
+              ) : (
+                <span>Click a college from the list above to continue.</span>
+              )}
             </div>
           </CardContent>
           <CardFooter className="justify-between">
             <Button variant="outline" onClick={() => setStep(1)}>
               <ArrowLeft className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button onClick={() => setStep(3)} className="gap-1.5">
+            <Button
+              disabled={!draftCollege}
+              onClick={() => setStep(3)}
+              className="gap-1.5"
+            >
               Select Campus <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
@@ -327,7 +467,7 @@ export default function OnboardingPage() {
       ) : null}
 
       {/* Step 3: Select the Correct Campus */}
-      {step === 3 ? (
+      {step === 3 && draftCollege ? (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -341,7 +481,7 @@ export default function OnboardingPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {draftCollege.campuses.map((camp) => {
-              const isPicked = draftCampus.id === camp.id;
+              const isPicked = draftCampus?.id === camp.id;
               return (
                 <button
                   key={camp.id}
@@ -349,16 +489,17 @@ export default function OnboardingPage() {
                   onClick={() => setDraftCampus(camp)}
                   className={`w-full rounded-lg border p-3.5 text-left transition-colors ${
                     isPicked
-                      ? "border-primary bg-primary/5"
+                      ? "border-primary bg-primary/5 ring-1 ring-primary"
                       : "hover:border-primary/40"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-sm">
                       {camp.campusName}
                     </span>
                     <Badge variant="secondary">
-                      {camp.city}, {camp.state}
+                      {camp.city}
+                      {camp.state ? `, ${camp.state}` : ""}
                     </Badge>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -372,7 +513,11 @@ export default function OnboardingPage() {
             <Button variant="outline" onClick={() => setStep(2)}>
               <ArrowLeft className="mr-1 h-4 w-4" /> Change College
             </Button>
-            <Button onClick={() => setStep(4)} className="gap-1.5">
+            <Button
+              disabled={!draftCampus}
+              onClick={() => setStep(4)}
+              className="gap-1.5"
+            >
               Confirm Location on Map <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
@@ -380,7 +525,7 @@ export default function OnboardingPage() {
       ) : null}
 
       {/* Step 4: Confirm Campus Location */}
-      {step === 4 ? (
+      {step === 4 && draftCollege && draftCampus ? (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -388,11 +533,36 @@ export default function OnboardingPage() {
               Confirm Campus Location
             </CardTitle>
             <CardDescription>
-              Verify {draftCollege.shortName} — {draftCampus.campusName}. Adjust
-              the pin if needed and choose your discovery radius.
+              Verify {draftCollege.shortName} — {draftCampus.campusName}. Search
+              your campus address or click the map to adjust the pin.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Search campus address, area, or city (e.g. Lal Quan, Ghaziabad)..."
+                value={mapSearchQuery}
+                onChange={(e) => setMapSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleSearchMapPlace();
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                disabled={searchingMapPlace}
+                onClick={handleSearchMapPlace}
+              >
+                {searchingMapPlace ? "Searching..." : "Locate"}
+              </Button>
+            </div>
+            {mapSearchError ? (
+              <p className="text-xs text-amber-700">{mapSearchError}</p>
+            ) : null}
+
             <div className="rounded-lg border bg-muted/30 p-3 text-sm space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold">{draftCollege.name}</span>
@@ -528,7 +698,7 @@ export default function OnboardingPage() {
       ) : null}
 
       {/* Step 6: Save Profile & Enter OROVA */}
-      {step === 6 ? (
+      {step === 6 && draftCollege && draftCampus ? (
         <Card>
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
