@@ -1,0 +1,2387 @@
+[
+  {
+    "name": "Xavier Institute of Engineering",
+    "state": "Maharashtra",
+    "domain": "xavier.ac.in"
+  },
+  {
+    "name": "Thakur College of Engineering and Technology",
+    "state": "Mahārāshtra",
+    "domain": "tcetmumbai.in"
+  },
+  {
+    "name": "Atharva College of Engineering",
+    "state": "Mumbai",
+    "domain": "atharvacoe.ac.in"
+  },
+  {
+    "name": "Bhagwan Parshuram Institute of Technology",
+    "state": "Delhi",
+    "domain": "bpitindia.edu.in"
+  },
+  {
+    "name": "University of Petroleum and Energy Studies",
+    "state": "Dehradun",
+    "domain": "upes.ac.in"
+  },
+  {
+    "name": "Ashoka University",
+    "state": "Haryana",
+    "domain": "ashoka.edu.in"
+  },
+  {
+    "name": "Indian Institute of Information Technology Sri City",
+    "state": "Chittoor",
+    "domain": "iiits.in"
+  },
+  {
+    "name": "DAV Institute of Engineering & Technology",
+    "state": "Punjab",
+    "domain": "davietjal.org"
+  },
+  {
+    "name": "Lovely Professional University",
+    "state": "Punjab",
+    "domain": "lpu.in"
+  },
+  {
+    "name": "Somaiya Vidyavihar",
+    "state": "India",
+    "domain": "somaiya.edu"
+  },
+  {
+    "name": "NorthCap University",
+    "state": "Haryana",
+    "domain": "ncuindia.edu"
+  },
+  {
+    "name": "Dharamsinh Desai University",
+    "state": "Gujarat",
+    "domain": "ddu.ac.in"
+  },
+  {
+    "name": "University of Health Sciences Andhra Pradesh",
+    "state": "Andhra Pradesh",
+    "domain": "ntruhs.ap.nic.in"
+  },
+  {
+    "name": "Allahabad Agricultural Institute, Deemed University",
+    "state": "India",
+    "domain": "aaidu.org"
+  },
+  {
+    "name": "Assam Agricultural University",
+    "state": "Assam",
+    "domain": "aau.ac.in"
+  },
+  {
+    "name": "Ahmedabad University",
+    "state": "Gujarat",
+    "domain": "ahduni.edu.in"
+  },
+  {
+    "name": "All India Institute of Medical Sciences",
+    "state": "India",
+    "domain": "aiims.ac.in"
+  },
+  {
+    "name": "AISECT University",
+    "state": "India",
+    "domain": "aisectuniversity.ac.in"
+  },
+  {
+    "name": "Alagappa University",
+    "state": "Tamil Nadu",
+    "domain": "alagappauniversity.ac.in"
+  },
+  {
+    "name": "Allahabad University",
+    "state": "Uttar Pradesh",
+    "domain": "alldunivpio.org"
+  },
+  {
+    "name": "Open International University for Alternative Medicines",
+    "state": "India",
+    "domain": "altmeduniversity.com"
+  },
+  {
+    "name": "Indian Board of Alternative Medicine",
+    "state": "West Bengal",
+    "domain": "altmedworld.net"
+  },
+  {
+    "name": "Amity University",
+    "state": "Uttar Pradesh",
+    "domain": "amity.edu"
+  },
+  {
+    "name": "Amrita Vishwa Vidyapeetham",
+    "state": "Tamil Nadu",
+    "domain": "amrita.edu"
+  },
+  {
+    "name": "Amravati University",
+    "state": "India",
+    "domain": "amtuni.com"
+  },
+  {
+    "name": "Aligarh Muslim University",
+    "state": "Uttar Pradesh",
+    "domain": "amu.ac.in"
+  },
+  {
+    "name": "Andhra University",
+    "state": "Andhra Pradesh",
+    "domain": "andhrauniversity.info"
+  },
+  {
+    "name": "Acharya Ranga Agricultural University",
+    "state": "India",
+    "domain": "angrau.net"
+  },
+  {
+    "name": "Annamalai University",
+    "state": "Tamil Nadu",
+    "domain": "annamalaiuniversity.ac.in"
+  },
+  {
+    "name": "Anna University of Technology, Tirunelveli",
+    "state": "Tamil Nadu",
+    "domain": "annauniv.edu.in"
+  },
+  {
+    "name": "Anna University",
+    "state": "Tamil Nadu",
+    "domain": "annauniv.edu"
+  },
+  {
+    "name": "Awadhesh Pratap Singh University",
+    "state": "Madhya Pradesh",
+    "domain": "apsurewa.nic.in"
+  },
+  {
+    "name": "ARYA Institute of Engineering & Technology",
+    "state": "Rajasthan",
+    "domain": "aryainstitutejpr.com"
+  },
+  {
+    "name": "Assam University",
+    "state": "Assam",
+    "domain": "assamuniversity.nic.in"
+  },
+  {
+    "name": "Gujarat Ayurved University",
+    "state": "Gujarat",
+    "domain": "ayurveduniversity.com"
+  },
+  {
+    "name": "Dr. Babasaheb Ambedkar Marathwada Universtiy",
+    "state": "India",
+    "domain": "bamu.net"
+  },
+  {
+    "name": "Berhampur University",
+    "state": "India",
+    "domain": "bamu.nic.in"
+  },
+  {
+    "name": "Banasthali University",
+    "state": "India",
+    "domain": "banasthali.org"
+  },
+  {
+    "name": "Bankura University",
+    "state": "India",
+    "domain": "bankurauniv.com"
+  },
+  {
+    "name": "Birsa Agricultural University",
+    "state": "India",
+    "domain": "bau.nic.in"
+  },
+  {
+    "name": "Babasaheb Bhimrao Ambedkar University",
+    "state": "India",
+    "domain": "bbauindia.org"
+  },
+  {
+    "name": "Bidhan Chandra Agricultural University",
+    "state": "India",
+    "domain": "bckv.edu.in"
+  },
+  {
+    "name": "Bharathidasan University",
+    "state": "India",
+    "domain": "bdu.ernet.in"
+  },
+  {
+    "name": "Bengal Engineering College",
+    "state": "West Bengal",
+    "domain": "becs.ac.in"
+  },
+  {
+    "name": "Bangalore University",
+    "state": "Karnataka",
+    "domain": "bengaluruuniversity.com"
+  },
+  {
+    "name": "Bhagwant University",
+    "state": "India",
+    "domain": "bhagwantuniversity.com"
+  },
+  {
+    "name": "Bharathiar University",
+    "state": "Tamil Nadu",
+    "domain": "bharathi.ernet.in"
+  },
+  {
+    "name": "Bharath Institue Of Higher Education & Research",
+    "state": "Tamil Nadu",
+    "domain": "bharathuniv.com"
+  },
+  {
+    "name": "Bharati Vidyapeeth University",
+    "state": "India",
+    "domain": "bharatividyapeeth.edu"
+  },
+  {
+    "name": "Bhavnagar University",
+    "state": "India",
+    "domain": "bhavuni.edu"
+  },
+  {
+    "name": "Banaras Hindu University",
+    "state": "Uttar Pradesh",
+    "domain": "bhu.ac.in"
+  },
+  {
+    "name": "Orissa University of Agriculture and Technology",
+    "state": "Odisha",
+    "domain": "ouat.ac.in"
+  },
+  {
+    "name": "Birla Institute of Technology, Ranchi",
+    "state": "Jharkhand",
+    "domain": "bitmesraranchi.org"
+  },
+  {
+    "name": "Birla Institute of Technology and Science",
+    "state": "Rajasthan",
+    "domain": "bits-pilani.ac.in"
+  },
+  {
+    "name": "Bhupendra Narayan Mandal University",
+    "state": "India",
+    "domain": "bnmu.in"
+  },
+  {
+    "name": "Biju Pattnaik University of Technology",
+    "state": "India",
+    "domain": "bput.org"
+  },
+  {
+    "name": "B. R. Ambedkar Bihar University",
+    "state": "Bihar",
+    "domain": "brabu.net"
+  },
+  {
+    "name": "Dr. B.R. Ambedkar Open University",
+    "state": "India",
+    "domain": "braou.ac.in"
+  },
+  {
+    "name": "Dr. B. R. Ambedkar National Institute of Technology Jalandhar",
+    "state": "India",
+    "domain": "nitj.ac.in"
+  },
+  {
+    "name": "Dr. Bhim Rao Abdekar University",
+    "state": "India",
+    "domain": "brauagra.com"
+  },
+  {
+    "name": "B. S. Abdur Rahman University",
+    "state": "India",
+    "domain": "bsauniv.ac.in"
+  },
+  {
+    "name": "Barkatullah University",
+    "state": "India",
+    "domain": "bubhopal.nic.in"
+  },
+  {
+    "name": "VIT Bhopal",
+    "state": "Madhya Pradesh",
+    "domain": "vitbhopal.ac.in"
+  },
+  {
+    "name": "Bundelkhand University",
+    "state": "India",
+    "domain": "bundelkhanduniversity.org"
+  },
+  {
+    "name": "University of Burdwan",
+    "state": "India",
+    "domain": "burdwanuniversity.ac.in"
+  },
+  {
+    "name": "University of Calcutta",
+    "state": "West Bengal",
+    "domain": "caluniv.ac.in"
+  },
+  {
+    "name": "Central Agricultural University",
+    "state": "India",
+    "domain": "cau.org.in"
+  },
+  {
+    "name": "Chaudhary Charan Singh University",
+    "state": "India",
+    "domain": "ccsuniversity.ac.in"
+  },
+  {
+    "name": "Ch. Charan Singh University",
+    "state": "India",
+    "domain": "ccsuniversity.org"
+  },
+  {
+    "name": "Center for Entrepreneurship and Small Business Management",
+    "state": "India",
+    "domain": "cesbm.ac.in"
+  },
+  {
+    "name": "Christ University",
+    "state": "Karnataka",
+    "domain": "christuniversity.in"
+  },
+  {
+    "name": "Central Institute of English and Foreign Languages",
+    "state": "India",
+    "domain": "ciefl.org"
+  },
+  {
+    "name": "Central Institute of Fisheries Education",
+    "state": "India",
+    "domain": "cife.edu.in"
+  },
+  {
+    "name": "Central Institute of Higher Tibetan Studies",
+    "state": "India",
+    "domain": "cihts.ac.in"
+  },
+  {
+    "name": "CMJ University",
+    "state": "India",
+    "domain": "cmjuniversity.edu.in"
+  },
+  {
+    "name": "Chandra Shekhar Azad University of Agriculture and Technology",
+    "state": "India",
+    "domain": "csauk.ac.in"
+  },
+  {
+    "name": "Cochin University of Science and Technology",
+    "state": "Kerala",
+    "domain": "cusat.ac.in"
+  },
+  {
+    "name": "Dr. C.V. Raman University",
+    "state": "India",
+    "domain": "cvru.ac.in"
+  },
+  {
+    "name": "Dhirubhai Ambani Institute of Information and Communication Technology",
+    "state": "India",
+    "domain": "da-iict.org"
+  },
+  {
+    "name": "Darul Huda Islamic University",
+    "state": "India",
+    "domain": "darulhuda.com"
+  },
+  {
+    "name": "Dav University",
+    "state": "India",
+    "domain": "davuniversity.org"
+  },
+  {
+    "name": "Devi Ahilya University of Indore",
+    "state": "India",
+    "domain": "davv.ac.in"
+  },
+  {
+    "name": "Dr. Babasaheb Ambedkar Technological University",
+    "state": "India",
+    "domain": "dbatechuni.org"
+  },
+  {
+    "name": "Konkan Agricultural University",
+    "state": "India",
+    "domain": "dbskkv.org"
+  },
+  {
+    "name": "Tamil Nadu Agricultural University",
+    "state": "Tamil Nadu",
+    "domain": "tnau.ac.in"
+  },
+  {
+    "name": "Delhi College of Engineering (DCE)",
+    "state": "Delhi",
+    "domain": "dceonline.net"
+  },
+  {
+    "name": "Deen Dayal Upadhyay Gorakhpur University",
+    "state": "India",
+    "domain": "ddugu.edu.in"
+  },
+  {
+    "name": "Deccan College Postgraduate and Research Institute",
+    "state": "India",
+    "domain": "deccancollegepune.ac.in"
+  },
+  {
+    "name": "COEP Technological University",
+    "state": "India",
+    "domain": "coeptech.ac.in"
+  },
+  {
+    "name": "Dayalbagh Educational Institute",
+    "state": "India",
+    "domain": "dei.ac.in"
+  },
+  {
+    "name": "Dibrugarh University",
+    "state": "India",
+    "domain": "dibru.ernet.in"
+  },
+  {
+    "name": "Dravidian University",
+    "state": "Andhra Pradesh",
+    "domain": "dravidianuniversity.ac.in"
+  },
+  {
+    "name": "University of Delhi",
+    "state": "Delhi",
+    "domain": "du.ac.in"
+  },
+  {
+    "name": "Dr. D.Y. Patil University",
+    "state": "Maharashtra",
+    "domain": "dypatiluniversity.org"
+  },
+  {
+    "name": "Eiilm University",
+    "state": "India",
+    "domain": "eiilmuniversity.ac.in"
+  },
+  {
+    "name": "Fatima Mata National College",
+    "state": "Kerala",
+    "domain": "fatimacollege.net"
+  },
+  {
+    "name": "Forest Research Institute Dehradun",
+    "state": "Uttarakhand",
+    "domain": "fri.icfre.gov.in"
+  },
+  {
+    "name": "Govind Ballabh Pant University of Agriculture and Technology",
+    "state": "India",
+    "domain": "gbpuat.ac.in"
+  },
+  {
+    "name": "Guru Ghasidas University",
+    "state": "India",
+    "domain": "ggu.ac.in"
+  },
+  {
+    "name": "Gokhale Institute of Politics and Economics",
+    "state": "India",
+    "domain": "gipe.ernet.in"
+  },
+  {
+    "name": "Gandhi Institute of Technology and Managment",
+    "state": "India",
+    "domain": "gitam.edu"
+  },
+  {
+    "name": "Guru Jambeshwar University",
+    "state": "India",
+    "domain": "gju.ernet.in"
+  },
+  {
+    "name": "Gurukula Kangri University",
+    "state": "India",
+    "domain": "gkvharidwar.org"
+  },
+  {
+    "name": "Guru Nanak Dev University",
+    "state": "India",
+    "domain": "gnduonline.org"
+  },
+  {
+    "name": "Global Open University , Nagaland",
+    "state": "Nagaland",
+    "domain": "government.ind.in"
+  },
+  {
+    "name": "Gujarat Technological University Ahmedabad",
+    "state": "Gujarat",
+    "domain": "gtu.ac.in"
+  },
+  {
+    "name": "Gujarat University Ahmedabad",
+    "state": "Gujarat",
+    "domain": "gujaratuniversity.org.in"
+  },
+  {
+    "name": "Gulbarga University",
+    "state": "India",
+    "domain": "gulbargauniversity.kar.nic.in"
+  },
+  {
+    "name": "Gauhati University",
+    "state": "India",
+    "domain": "gu.nic.in"
+  },
+  {
+    "name": "Gurukul University",
+    "state": "India",
+    "domain": "gurukuluniversity.org"
+  },
+  {
+    "name": "CCS Haryana Agricultural University",
+    "state": "Haryana",
+    "domain": "hau.ernet.in"
+  },
+  {
+    "name": "Himachal Pradesh Agricultural University",
+    "state": "Himachal Pradesh",
+    "domain": "hillagric.ernet.in"
+  },
+  {
+    "name": "Hemwati Nandan Bahuguna Garhwal University",
+    "state": "India",
+    "domain": "hnbgu.ac.in"
+  },
+  {
+    "name": "Hidayatullah National Law University, Raipur",
+    "state": "Chhattisgarh",
+    "domain": "hnluraipur.com"
+  },
+  {
+    "name": "Sri Ramachardra Medical College and Research Institute",
+    "state": "India",
+    "domain": "sriramachandra.edu.in"
+  },
+  {
+    "name": "Himachal Pradesh University",
+    "state": "Himachal Pradesh",
+    "domain": "hpuniv.nic.in"
+  },
+  {
+    "name": "Indian Agricultural Research Institute",
+    "state": "India",
+    "domain": "iari.ernet.in"
+  },
+  {
+    "name": "IASE (Institute of Advanced Studies) Deemed University",
+    "state": "India",
+    "domain": "iaseduniv.org"
+  },
+  {
+    "name": "ICFAI University",
+    "state": "India",
+    "domain": "icfai.org"
+  },
+  {
+    "name": "ICFAI University, Dehradun",
+    "state": "Dehradun",
+    "domain": "iudehradun.edu.in"
+  },
+  {
+    "name": "ICFAI University, Tripura",
+    "state": "Tripura",
+    "domain": "iutripura.edu.in"
+  },
+  {
+    "name": "ICFAI University, Sikkim",
+    "state": "Sikkim",
+    "domain": "iusikkim.edu.in"
+  },
+  {
+    "name": "ICFAI University, Mizoram",
+    "state": "Mizoram",
+    "domain": "iumizoram.edu.in"
+  },
+  {
+    "name": "ICFAI University, Meghalaya",
+    "state": "Meghalaya",
+    "domain": "iumeghalaya.edu.in"
+  },
+  {
+    "name": "ICFAI University, Jharkhand",
+    "state": "Jharkhand",
+    "domain": "iujharkhand.edu.in"
+  },
+  {
+    "name": "ICFAI University, Nagaland",
+    "state": "Nagaland",
+    "domain": "iunagaland.edu.in"
+  },
+  {
+    "name": "ICFAI University, Jaipur",
+    "state": "Rajasthan",
+    "domain": "iujaipur.edu.in"
+  },
+  {
+    "name": "ICFAI University, Raipur",
+    "state": "Chhattisgarh",
+    "domain": "iuraipur.edu.in"
+  },
+  {
+    "name": "ICFAI University, Himachal Pradesh",
+    "state": "Himachal Pradesh",
+    "domain": "iuhimachal.edu.in"
+  },
+  {
+    "name": "ICFAI University, Hyderabad",
+    "state": "Telangana",
+    "domain": "ifheindia.org"
+  },
+  {
+    "name": "Indira Gandhi Agricultural University",
+    "state": "India",
+    "domain": "igau.edu.in"
+  },
+  {
+    "name": "Indira Gandhi Institute of Development and Research",
+    "state": "India",
+    "domain": "igidr.ac.in"
+  },
+  {
+    "name": "Indira Gandhi Institute of Medical Sciences",
+    "state": "India",
+    "domain": "igims.org"
+  },
+  {
+    "name": "Indira Gandhi National Open University",
+    "state": "India",
+    "domain": "ignou.ac.in"
+  },
+  {
+    "name": "Indian Institute of Information Technology Allahabad",
+    "state": "Uttar Pradesh",
+    "domain": "iiita.com"
+  },
+  {
+    "name": "Indian Institute of Information Technology and Management - Kerala",
+    "state": "Kerala",
+    "domain": "iiitmk.ac.in"
+  },
+  {
+    "name": "Indraprastha Institute of Information Technology, Delhi",
+    "state": "Delhi",
+    "domain": "iiitd.ac.in"
+  },
+  {
+    "name": "International Institute of Information Technology, Pune",
+    "state": "Maharashtra",
+    "domain": "squareit.edu.in"
+  },
+  {
+    "name": "International Institute of Information Technology, Bhubaneswar",
+    "state": "Odisha",
+    "domain": "iiit-bh.ac.in"
+  },
+  {
+    "name": "International Institute of Information Technology, Bangalore",
+    "state": "Karnataka",
+    "domain": "iiitb.ac.in"
+  },
+  {
+    "name": "Indian Institute of Management, Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "domain": "iimtrichy.ac.in"
+  },
+  {
+    "name": "Indian Institute of Information Technology, Guwahati",
+    "state": "Assam",
+    "domain": "iiitg.ac.in"
+  },
+  {
+    "name": "Indian Institute of Information Technology, Vadodara",
+    "state": "Gujarat",
+    "domain": "iiitvadodara.ac.in"
+  },
+  {
+    "name": "Indian Institute of Information Technology, Kota",
+    "state": "Rajasthan",
+    "domain": "iiitkota.ac.in"
+  },
+  {
+    "name": "International Institute for Population Sciences",
+    "state": "Maharashtra",
+    "domain": "iipsindia.org"
+  },
+  {
+    "name": "Indian Institute of Science",
+    "state": "Karnataka",
+    "domain": "iisc.ernet.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Bombay",
+    "state": "Maharashtra",
+    "domain": "iitb.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Delhi",
+    "state": "Delhi",
+    "domain": "iitd.ernet.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Gandhinagar",
+    "state": "Gujarat",
+    "domain": "iitgn.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Guwahati",
+    "state": "Assam",
+    "domain": "iitg.ernet.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Hyderabad",
+    "state": "Telangana",
+    "domain": "iith.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Kanpur",
+    "state": "Uttar Pradesh",
+    "domain": "iitk.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology (BHU) Varanasi",
+    "state": "Uttar Pradesh",
+    "domain": "iitbhu.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Kharagpur",
+    "state": "West Bengal",
+    "domain": "iitkgp.ernet.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Madras",
+    "state": "Tamil Nadu",
+    "domain": "iitm.ac.in"
+  },
+  {
+    "name": "Madras Institute of Technology",
+    "state": "Tamil Nadu",
+    "domain": "mitindia.edu"
+  },
+  {
+    "name": "Indian Institute of Technology, Roorkee",
+    "state": "Uttarakhand",
+    "domain": "iitr.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Patna",
+    "state": "Bihar",
+    "domain": "iitp.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Indore",
+    "state": "Madhya Pradesh",
+    "domain": "iiti.ac.in"
+  },
+  {
+    "name": "Indian Institute of Technology, Jodhpur",
+    "state": "Rajasthan",
+    "domain": "iitj.ac.in"
+  },
+  {
+    "name": "University of Music and Fine Arts",
+    "state": "India",
+    "domain": "iksvv.com"
+  },
+  {
+    "name": "Indian Law Institue",
+    "state": "Delhi",
+    "domain": "ili.ac.in"
+  },
+  {
+    "name": "Indus University",
+    "state": "India",
+    "domain": "indusuni.ac.in"
+  },
+  {
+    "name": "Integral University",
+    "state": "India",
+    "domain": "integraluniversity.ac.in"
+  },
+  {
+    "name": "Guru Gobind Singh Indraprastha University",
+    "state": "India",
+    "domain": "ipu.ac.in"
+  },
+  {
+    "name": "Indian School of Business Management and Administration",
+    "state": "India",
+    "domain": "isbm.org.in"
+  },
+  {
+    "name": "Indian Statistical Institute",
+    "state": "India",
+    "domain": "isical.ac.in"
+  },
+  {
+    "name": "Indian School of Mines (ISM)",
+    "state": "India",
+    "domain": "ismdhanbad.ac.in"
+  },
+  {
+    "name": "Institute of Technology and Management",
+    "state": "India",
+    "domain": "itmindia.edu"
+  },
+  {
+    "name": "Indian University",
+    "state": "India",
+    "domain": "iur.ac.in"
+  },
+  {
+    "name": "Indian Veterinary Research Institute",
+    "state": "India",
+    "domain": "ivri.nic.in"
+  },
+  {
+    "name": "Jadavpur University",
+    "state": "West Bengal",
+    "domain": "jadavpur.edu"
+  },
+  {
+    "name": "First Global University to teaching Jainism",
+    "state": "India",
+    "domain": "jainuniversity.org"
+  },
+  {
+    "name": "Jamia Hamdard University",
+    "state": "India",
+    "domain": "jamiahamdard.edu"
+  },
+  {
+    "name": "University of Jammu",
+    "state": "Jammu",
+    "domain": "jammuvarsity.org"
+  },
+  {
+    "name": "Jaypee Institute of Information Technology",
+    "state": "India",
+    "domain": "jiit.ac.in"
+  },
+  {
+    "name": "Jiwaji University",
+    "state": "India",
+    "domain": "jiwaji.edu"
+  },
+  {
+    "name": "Jamia Millia Islamia University",
+    "state": "Delhi",
+    "domain": "jmi.nic.in"
+  },
+  {
+    "name": "Jawaharlal Nehru Centre for Advanced Scientific Research",
+    "state": "India",
+    "domain": "jncasr.ac.in"
+  },
+  {
+    "name": "Jawaharlal Nehru Agricultural University",
+    "state": "India",
+    "domain": "jnkvv.nic.in"
+  },
+  {
+    "name": "Jawaharlal Nehru Technological University Hyderabad",
+    "state": "Telangana",
+    "domain": "jntuh.ac.in"
+  },
+  {
+    "name": "Jawaharlal Nehru University",
+    "state": "Delhi",
+    "domain": "jnu.ac.in"
+  },
+  {
+    "name": "Jaipur National University",
+    "state": "Rajasthan",
+    "domain": "jnujaipur.ac.in"
+  },
+  {
+    "name": "Jodhpur National University",
+    "state": "Rajasthan",
+    "domain": "jodhpurnationaluniversity.com"
+  },
+  {
+    "name": "Jai Prakash University",
+    "state": "India",
+    "domain": "jpv.bih.nic.in"
+  },
+  {
+    "name": "Rajasthan Vidyapeeth University",
+    "state": "Rajasthan",
+    "domain": "jrnrvu.org"
+  },
+  {
+    "name": "Jain Vishva Bharati Institute",
+    "state": "India",
+    "domain": "jvbi.ac.in"
+  },
+  {
+    "name": "Kalinga University",
+    "state": "Chhattisgarh",
+    "domain": "kalingauniversity.com"
+  },
+  {
+    "name": "Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya",
+    "state": "India",
+    "domain": "kanchiuniv.ac.in"
+  },
+  {
+    "name": "Kannada University",
+    "state": "Karnataka",
+    "domain": "kannadauniversity.org"
+  },
+  {
+    "name": "Kannur University",
+    "state": "India",
+    "domain": "kannuruniversity.ac.in"
+  },
+  {
+    "name": "Chhatrapati Shahu Ji Maharaj University",
+    "state": "India",
+    "domain": "kanpuruniversity.org"
+  },
+  {
+    "name": "Karnataka State Open University",
+    "state": "Karnataka",
+    "domain": "karnatakastateopenuniversity.in"
+  },
+  {
+    "name": "Karpagam University",
+    "state": "Tamil Nadu",
+    "domain": "karpagamuniv.com"
+  },
+  {
+    "name": "Karunya Institute Of Technology",
+    "state": "Tamil Nadu",
+    "domain": "karunya.edu"
+  },
+  {
+    "name": "University of Kashmir",
+    "state": "Kashmir",
+    "domain": "kashmiruniversity.net"
+  },
+  {
+    "name": "Kerala Agricultural University",
+    "state": "Kerala",
+    "domain": "kau.edu"
+  },
+  {
+    "name": "University of Kerala",
+    "state": "Kerala",
+    "domain": "keralauniversity.ac.in"
+  },
+  {
+    "name": "Kohinoor School of Hospitality Management",
+    "state": "India",
+    "domain": "kimi.kohinoor.ac.in"
+  },
+  {
+    "name": "University of Kalyani",
+    "state": "India",
+    "domain": "klyuniv.ac.in"
+  },
+  {
+    "name": "Krishna University",
+    "state": "India",
+    "domain": "krishnauniversity.ac.in"
+  },
+  {
+    "name": "Kameshwar Singh Darbhanga Sanskrit University",
+    "state": "India",
+    "domain": "ksdsu.edu.in"
+  },
+  {
+    "name": "Karnataka State Law University",
+    "state": "Karnataka",
+    "domain": "kslu.ac.in"
+  },
+  {
+    "name": "Karnatak University",
+    "state": "India",
+    "domain": "kud.ac.in"
+  },
+  {
+    "name": "Kerala University of Fisheries and Ocean Sciences",
+    "state": "Kerala",
+    "domain": "kufos.ac.in"
+  },
+  {
+    "name": "Kurukshetra University",
+    "state": "India",
+    "domain": "kukinfo.com"
+  },
+  {
+    "name": "Kumaraguru College of Technology",
+    "state": "Tamil Nadu",
+    "domain": "kct.ac.in"
+  },
+  {
+    "name": "Kumaun University",
+    "state": "India",
+    "domain": "kumaununiversity.org"
+  },
+  {
+    "name": "Kuvempu University",
+    "state": "India",
+    "domain": "kuvempu.ac.in"
+  },
+  {
+    "name": "Kakatiya University",
+    "state": "India",
+    "domain": "kuwarangal.com"
+  },
+  {
+    "name": "L.D.College of Engineering",
+    "state": "India",
+    "domain": "ldceahd.org"
+  },
+  {
+    "name": "Lakshmibai National Institute of Physical Education",
+    "state": "India",
+    "domain": "lnipe.edu"
+  },
+  {
+    "name": "Lalit Narayan Mithila University",
+    "state": "India",
+    "domain": "lnmu.bih.nic.in"
+  },
+  {
+    "name": "University of Lucknow",
+    "state": "Uttar Pradesh",
+    "domain": "lucknowuniv.org"
+  },
+  {
+    "name": "Mar Athanasios College for Advanced Studies",
+    "state": "India",
+    "domain": "macfast.org"
+  },
+  {
+    "name": "Magadh University",
+    "state": "India",
+    "domain": "magadhuniversity.org"
+  },
+  {
+    "name": "Mangalore University",
+    "state": "Karnataka",
+    "domain": "mangaloreuniversity.ac.in"
+  },
+  {
+    "name": "Manipal University",
+    "state": "Karnataka",
+    "domain": "manipal.edu"
+  },
+  {
+    "name": "Manipur University",
+    "state": "Manipur",
+    "domain": "manipuruniv.ac.in"
+  },
+  {
+    "name": "Moulana Azad national Urdu University",
+    "state": "India",
+    "domain": "manuu.ac.in"
+  },
+  {
+    "name": "Makanlal Chutur Vedi University",
+    "state": "India",
+    "domain": "mcu.ac.in"
+  },
+  {
+    "name": "Maharshi Dayanand Sarswati University Ajmer",
+    "state": "India",
+    "domain": "mdsuajmer.ac.in"
+  },
+  {
+    "name": "Maharishi Dayanand University, Rohtak",
+    "state": "Haryana",
+    "domain": "mdurohtak.com"
+  },
+  {
+    "name": "Mahatma Gandhi Kashi Vidyapith",
+    "state": "India",
+    "domain": "mgkvp.ac.in"
+  },
+  {
+    "name": "Maharaja Ganga Singh University, Bikaner",
+    "state": "India",
+    "domain": "mgsubikaner.ac.in"
+  },
+  {
+    "name": "Mahatma Gandhi University, Kerala",
+    "state": "Kerala",
+    "domain": "mgu.ac.in"
+  },
+  {
+    "name": "Mahatma Jyotiba Phule Rohilkhand University Bareilly",
+    "state": "India",
+    "domain": "mjpru.ac.in"
+  },
+  {
+    "name": "Madurai Kamaraj University",
+    "state": "Tamil Nadu",
+    "domain": "mkuhyd.com"
+  },
+  {
+    "name": "Marathwada Agricultural University",
+    "state": "India",
+    "domain": "mkv2.mah.nic.in"
+  },
+  {
+    "name": "Mohan Lal Sukhadia University",
+    "state": "India",
+    "domain": "mlsu.ac.in"
+  },
+  {
+    "name": "Motilal Nehru National Institute Of Technology",
+    "state": "India",
+    "domain": "mnnit.ac.in"
+  },
+  {
+    "name": "Madhya Pradesh Bhoj (Open) University",
+    "state": "Madhya Pradesh",
+    "domain": "mpbou.org"
+  },
+  {
+    "name": "Mahatma Phule Agricultural University",
+    "state": "India",
+    "domain": "mpkv.mah.nic.in"
+  },
+  {
+    "name": "Maharaja Sayajirao University of Baroda",
+    "state": "India",
+    "domain": "msubaroda.ac.in"
+  },
+  {
+    "name": "University of Mumbai",
+    "state": "Maharashtra",
+    "domain": "mu.ac.in"
+  },
+  {
+    "name": "Acharya Nagarjuna University",
+    "state": "India",
+    "domain": "nagarjunauniversity.ac.in"
+  },
+  {
+    "name": "Nagaland University",
+    "state": "Nagaland",
+    "domain": "nagauniv.org.in"
+  },
+  {
+    "name": "Nagpur University",
+    "state": "Maharashtra",
+    "domain": "nagpur-university.com"
+  },
+  {
+    "name": "Nalanda Open University",
+    "state": "India",
+    "domain": "nalandaopenuniversity.info"
+  },
+  {
+    "name": "University of North Bengal",
+    "state": "West Bengal",
+    "domain": "nbu.ac.in"
+  },
+  {
+    "name": "National Dairy Research Institute",
+    "state": "India",
+    "domain": "ndri.nic.in"
+  },
+  {
+    "name": "Narendra Deva University of Agriculture and Technology",
+    "state": "India",
+    "domain": "nduat.nic.in"
+  },
+  {
+    "name": "North Eastern Hill University",
+    "state": "India",
+    "domain": "nehu.ac.in"
+  },
+  {
+    "name": "Hemchandracharay North Gujarat University",
+    "state": "Gujarat",
+    "domain": "ngu.ac.in"
+  },
+  {
+    "name": "National Institute of Mental Health and Neuro Sciences",
+    "state": "India",
+    "domain": "nimhans.kar.nic.in"
+  },
+  {
+    "name": "Nizam's Institute of Medical Sciences",
+    "state": "India",
+    "domain": "nims.ap.nic.in"
+  },
+  {
+    "name": "Institute of Management Studies",
+    "state": "India",
+    "domain": "nims.net.in"
+  },
+  {
+    "name": "Nirma University",
+    "state": "Gujarat",
+    "domain": "nirmauni.ac.in"
+  },
+  {
+    "name": "National Institute of Industrial Engineering",
+    "state": "India",
+    "domain": "nitie.edu"
+  },
+  {
+    "name": "National Institute of Technology Agartala",
+    "state": "India",
+    "domain": "nita.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Andhra Pradesh",
+    "state": "Andhra Pradesh",
+    "domain": "nitandhra.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Arunachal Pradesh",
+    "state": "Arunachal Pradesh",
+    "domain": "nitap.in"
+  },
+  {
+    "name": "National Institute of Technology Calicut",
+    "state": "Kerala",
+    "domain": "nitc.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Delhi",
+    "state": "Delhi",
+    "domain": "nitdelhi.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Durgapur",
+    "state": "West Bengal",
+    "domain": "nitdgp.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Goa",
+    "state": "Goa",
+    "domain": "nitgoa.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Hamirpur",
+    "state": "Himachal Pradesh",
+    "domain": "nith.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Jamshedpur",
+    "state": "Jharkhand",
+    "domain": "nitjsr.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Kurukshetra",
+    "state": "Haryana",
+    "domain": "nitkkr.net"
+  },
+  {
+    "name": "National Institute of Technology Manipur",
+    "state": "Manipur",
+    "domain": "nitmanipur.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Meghalaya",
+    "state": "Meghalaya",
+    "domain": "nitm.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Mizoram",
+    "state": "Mizoram",
+    "domain": "nitmz.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Nagaland",
+    "state": "Nagaland",
+    "domain": "nitnagaland.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Patna",
+    "state": "Bihar",
+    "domain": "nitp.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Puducherry",
+    "state": "Puducherry",
+    "domain": "nitpy.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Raipur",
+    "state": "Chhattisgarh",
+    "domain": "nitrr.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Rourkela",
+    "state": "Odisha",
+    "domain": "nitrkl.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Sikkim",
+    "state": "Sikkim",
+    "domain": "nitsikkim.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Silchar",
+    "state": "Assam",
+    "domain": "nits.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Srinagar",
+    "state": "Jammu and Kashmir",
+    "domain": "nitsri.net"
+  },
+  {
+    "name": "National Institute of Technology Surathkal",
+    "state": "Karnataka",
+    "domain": "nitk.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Trichy",
+    "state": "Tamil Nadu",
+    "domain": "nitt.edu"
+  },
+  {
+    "name": "National Institute of Technology Uttarakhand",
+    "state": "Uttarakhand",
+    "domain": "nituk.ac.in"
+  },
+  {
+    "name": "National Institute of Technology Warangal",
+    "state": "Telangana",
+    "domain": "nitw.ernet.in"
+  },
+  {
+    "name": "National Law School of India University",
+    "state": "India",
+    "domain": "nls.ac.in"
+  },
+  {
+    "name": "Narsee Monjee Institute of Management Studies",
+    "state": "India",
+    "domain": "nmims.edu"
+  },
+  {
+    "name": "North Maharashtra University",
+    "state": "Maharashtra",
+    "domain": "nmu.ac.in"
+  },
+  {
+    "name": "Netaji Subhas University of Technology",
+    "state": "Delhi",
+    "domain": "nsut.ac.in"
+  },
+  {
+    "name": "Osmania University",
+    "state": "India",
+    "domain": "osmania.ac.in"
+  },
+  {
+    "name": "Sri Padmavati Women's University",
+    "state": "India",
+    "domain": "padmavatiwomen-univ.org"
+  },
+  {
+    "name": "Pandit Deendayal Energy University",
+    "state": "Gujarat",
+    "domain": "pdeu.ac.in"
+  },
+  {
+    "name": "Punjab Agricultural University",
+    "state": "Punjab",
+    "domain": "pau.edu"
+  },
+  {
+    "name": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+    "state": "India",
+    "domain": "pdkv.ac.in"
+  },
+  {
+    "name": "Parul University",
+    "state": "India",
+    "domain": "paruluniversity.ac.in"
+  },
+  {
+    "name": "Punjab Engineering College",
+    "state": "Punjab",
+    "domain": "pec.ac.in"
+  },
+  {
+    "name": "PES University",
+    "state": "Karnataka",
+    "domain": "pes.edu"
+  },
+  {
+    "name": "Postgraduate lnstitute of Medical Education and Research",
+    "state": "Punjab and Haryana",
+    "domain": "pgimer.nic.in"
+  },
+  {
+    "name": "Pondicherry University",
+    "state": "Puducherry",
+    "domain": "pondiuni.org"
+  },
+  {
+    "name": "PSG College of Technology",
+    "state": "Tamil Nadu",
+    "domain": "psgtech.edu"
+  },
+  {
+    "name": "Jai Narain Vyas University",
+    "state": "India",
+    "domain": "ptetjnvu.org"
+  },
+  {
+    "name": "Punjab Technical University",
+    "state": "Punjab",
+    "domain": "ptu.ac.in"
+  },
+  {
+    "name": "Panjab University",
+    "state": "Punjab",
+    "domain": "puchd.ac.in"
+  },
+  {
+    "name": "Punjabi University Patiala",
+    "state": "Punjab",
+    "domain": "punjabiuniversity.ac.in"
+  },
+  {
+    "name": "Patna University",
+    "state": "Bihar",
+    "domain": "puonline.bih.nic.in"
+  },
+  {
+    "name": "Rajendra Agricultural University",
+    "state": "India",
+    "domain": "pusavarsity.org.in"
+  },
+  {
+    "name": "Rabindra Bharati University",
+    "state": "India",
+    "domain": "rabindrabharatiuniversity.net"
+  },
+  {
+    "name": "Ranchi University",
+    "state": "Jharkhand",
+    "domain": "ranchiuniversity.org.in"
+  },
+  {
+    "name": "Rajasthan Agricultural University, Bikaner",
+    "state": "Rajasthan",
+    "domain": "raubikaner.org"
+  },
+  {
+    "name": "Rani Durgavati University",
+    "state": "India",
+    "domain": "rdunijbpin.org"
+  },
+  {
+    "name": "Rajiv Gandhi Technical University (University of Technology of Madhya Pradesh)",
+    "state": "Madhya Pradesh",
+    "domain": "rgtu.net"
+  },
+  {
+    "name": "Rajiv Gandhi University",
+    "state": "India",
+    "domain": "rgu.ac.in"
+  },
+  {
+    "name": "Rajitlal Institute of Technology & Health Sciences (RITHS)",
+    "state": "India",
+    "domain": "riths.ac.in"
+  },
+  {
+    "name": "Dr. Ram Manohar Lohia Avadh University",
+    "state": "India",
+    "domain": "rmlau.ac.in"
+  },
+  {
+    "name": "Pandit Ravi Shankar Shukla University",
+    "state": "India",
+    "domain": "rsuniversity.com"
+  },
+  {
+    "name": "Rajasthan Technical University",
+    "state": "Rajasthan",
+    "domain": "rtu.ac.in"
+  },
+  {
+    "name": "Mahatma Gandhi Chitrakut Gramoday University",
+    "state": "India",
+    "domain": "ruraluniversity-chitrakoot.org"
+  },
+  {
+    "name": "Dr. Hari Singh Gour University, formerly University of Sagar",
+    "state": "India",
+    "domain": "sagaruniversity.nic.in"
+  },
+  {
+    "name": "Sambalpur University",
+    "state": "India",
+    "domain": "sambalpuruniversitypgc.in"
+  },
+  {
+    "name": "National Sanskrit University",
+    "state": "India",
+    "domain": "sanskrit.nic.in"
+  },
+  {
+    "name": "SASTRA University",
+    "state": "Tamil Nadu",
+    "domain": "sastra.edu"
+  },
+  {
+    "name": "Sathyabama University",
+    "state": "Tamil Nadu",
+    "domain": "sathyabamauniv.ac.in"
+  },
+  {
+    "name": "Saurashtra University",
+    "state": "India",
+    "domain": "saurashtrauniversity.edu"
+  },
+  {
+    "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+    "state": "India",
+    "domain": "sctimst.ker.nic.in"
+  },
+  {
+    "name": "Sardarkrushinagar Dantiwada Agricultural University",
+    "state": "India",
+    "domain": "sdau.edu.in"
+  },
+  {
+    "name": "Sanjay Gandhi Postgraduate lnstitute of Medical Sciences",
+    "state": "India",
+    "domain": "sgpgi.ac.in"
+  },
+  {
+    "name": "South Gujarat University",
+    "state": "India",
+    "domain": "sgu.ernet.in"
+  },
+  {
+    "name": "Shobhit University, Meerut",
+    "state": "India",
+    "domain": "shobhituniversity.ac.in"
+  },
+  {
+    "name": "Shridhar University",
+    "state": "India",
+    "domain": "shridharuniversity.ac.in"
+  },
+  {
+    "name": "Vikrama Simhapuri University",
+    "state": "India",
+    "domain": "simhapuriuniv.ac.in"
+  },
+  {
+    "name": "Symbiosis International University",
+    "state": "India",
+    "domain": "siu.edu.in"
+  },
+  {
+    "name": "Shri Jagannath Sanskrit University",
+    "state": "India",
+    "domain": "sjsv.nic.in"
+  },
+  {
+    "name": "Sido Kanhu Murmu University",
+    "state": "India",
+    "domain": "skmu.edu.in"
+  },
+  {
+    "name": "Sher-E-Kashmir University of Agricultural Sciences and Technology",
+    "state": "India",
+    "domain": "skuastkashmir.ac.in"
+  },
+  {
+    "name": "Sri Krishnadevaraya University",
+    "state": "India",
+    "domain": "skuniv.ap.nic.in"
+  },
+  {
+    "name": "Shri Lal Bahadur Shastri Rashtriya Sanskrit Vidyapeetha",
+    "state": "India",
+    "domain": "slbsrsv.ac.in"
+  },
+  {
+    "name": "SMK Fomra Institute of Technology",
+    "state": "India",
+    "domain": "smkfomra.net"
+  },
+  {
+    "name": "Sikkim Manipal University of Health, Medical and Technological Sciences",
+    "state": "Sikkim",
+    "domain": "smu.edu.in"
+  },
+  {
+    "name": "Shreemati Nathibai Damodar Thackersey Women's University",
+    "state": "India",
+    "domain": "sndt.edu"
+  },
+  {
+    "name": "Sikha 'O' Anushandhan University",
+    "state": "India",
+    "domain": "soauniversity.ac.in"
+  },
+  {
+    "name": "South Asian University",
+    "state": "India",
+    "domain": "southasianuniversity.org"
+  },
+  {
+    "name": "School of Planning and Architecture",
+    "state": "Delhi",
+    "domain": "spa.ac.in"
+  },
+  {
+    "name": "Periyar University",
+    "state": "Tamil Nadu",
+    "domain": "spuniv.org"
+  },
+  {
+    "name": "Sardar Patel University",
+    "state": "India",
+    "domain": "spuvvn.edu"
+  },
+  {
+    "name": "Sri Sathya Sai Institute of Higher Learning",
+    "state": "India",
+    "domain": "srisathyasai.org.in"
+  },
+  {
+    "name": "Sree Rama Krishna Degree College",
+    "state": "India",
+    "domain": "srkdc.org"
+  },
+  {
+    "name": "SRM Institute Of Science & Technology",
+    "state": "Tamil Nadu",
+    "domain": "srmuniv.ac.in"
+  },
+  {
+    "name": "Swami Ramanand Teerth Marathwada University",
+    "state": "India",
+    "domain": "srtmun.org"
+  },
+  {
+    "name": "Sri Sant Gajanan Maharaj College of Engineering",
+    "state": "India",
+    "domain": "ssgmce.org"
+  },
+  {
+    "name": "Sree Sankaracharya University of Sanskrit",
+    "state": "India",
+    "domain": "ssus.ac.in"
+  },
+  {
+    "name": "Sampurnanand Sanskrit University",
+    "state": "India",
+    "domain": "ssvv.up.nic.in"
+  },
+  {
+    "name": "Solapur University",
+    "state": "India",
+    "domain": "su.digitaluniversity.ac"
+  },
+  {
+    "name": "Sardar Vallabhai Patel University of Agriculture Amd Technology",
+    "state": "India",
+    "domain": "svbpuctm.org"
+  },
+  {
+    "name": "Sardar Vallabhbhai National Institute of Technology",
+    "state": "India",
+    "domain": "svnit.ac.in"
+  },
+  {
+    "name": "Sri Venkateswara Institute of Medical Sciences",
+    "state": "India",
+    "domain": "svimstpt.ap.nic.in"
+  },
+  {
+    "name": "Sri Venkateswara University",
+    "state": "India",
+    "domain": "svuni.ap.nic.in"
+  },
+  {
+    "name": "Tamil University",
+    "state": "Tamil Nadu",
+    "domain": "tamiluniversity.ac.in"
+  },
+  {
+    "name": "Tamil Nadu Veterinary and Animal Sciences University",
+    "state": "Tamil Nadu",
+    "domain": "tanuvas.com"
+  },
+  {
+    "name": "Thiagarajar College of Engineering",
+    "state": "Tamil Nadu",
+    "domain": "tce.edu"
+  },
+  {
+    "name": "Potti Sreeramulu Telugu University",
+    "state": "Telangana",
+    "domain": "teluguuniversity.ac.in"
+  },
+  {
+    "name": "Tezpur University",
+    "state": "India",
+    "domain": "tezu.ernet.in"
+  },
+  {
+    "name": "The New College",
+    "state": "Tamil Nadu",
+    "domain": "thenewcollege.edu.in"
+  },
+  {
+    "name": "Thapar Institute of Engineering and Technology",
+    "state": "Punjab",
+    "domain": "tiet.ac.in"
+  },
+  {
+    "name": "Tata Institute of Social Sciences",
+    "state": "India",
+    "domain": "tiss.edu"
+  },
+  {
+    "name": "Tilka Manjhi Bhagalpur University",
+    "state": "India",
+    "domain": "tmbu.org"
+  },
+  {
+    "name": "Tilak Maharashtra Vidyapeeth",
+    "state": "India",
+    "domain": "tmv.edu.in"
+  },
+  {
+    "name": "Tamil Nadu Dr. Ambedkar Law University",
+    "state": "Tamil Nadu",
+    "domain": "tndalu.org"
+  },
+  {
+    "name": "Tamil Nadu Dr. M.G.R. Medical University",
+    "state": "Tamil Nadu",
+    "domain": "tnmmu.ac.in"
+  },
+  {
+    "name": "Avinashilingam Institute for Home Science and Higher Education for Women",
+    "state": "India",
+    "domain": "avinuty.ac.in"
+  },
+  {
+    "name": "Maulana Azad National Institute of Technology Bhopal",
+    "state": "Madhya Pradesh",
+    "domain": "manit.ac.in"
+  },
+  {
+    "name": "Malaviya National Institute of Technology Jaipur",
+    "state": "Rajasthan",
+    "domain": "mnit.ac.in"
+  },
+  {
+    "name": "Tripura University",
+    "state": "India",
+    "domain": "tripurauniv.in"
+  },
+  {
+    "name": "Takhatmal Shrivallabh Homoeopathic Medical College",
+    "state": "India",
+    "domain": "tshmc.org"
+  },
+  {
+    "name": "Tumkur University",
+    "state": "India",
+    "domain": "tumkuruniversity.ac.in"
+  },
+  {
+    "name": "Thiruvalluvar University",
+    "state": "Tamil Nadu",
+    "domain": "tvuni.in"
+  },
+  {
+    "name": "University of Agricultural Sciences, Bangalore",
+    "state": "Karnataka",
+    "domain": "uasbng.kar.nic.in"
+  },
+  {
+    "name": "University of Agricultural Sciences, Dharwad",
+    "state": "India",
+    "domain": "uasd.net"
+  },
+  {
+    "name": "Uttarakhand Technical University",
+    "state": "Uttarakhand",
+    "domain": "uktech.ac.in"
+  },
+  {
+    "name": "University of Media Arts",
+    "state": "India",
+    "domain": "uma.ac.in"
+  },
+  {
+    "name": "University of Calicut",
+    "state": "Kerala",
+    "domain": "unical.ac.in"
+  },
+  {
+    "name": "Goa University",
+    "state": "Goa",
+    "domain": "unigoa.ac.in"
+  },
+  {
+    "name": "University of Mysore",
+    "state": "Karnataka",
+    "domain": "uni-mysore.ac.in"
+  },
+  {
+    "name": "University of Pune",
+    "state": "Maharashtra",
+    "domain": "unipune.ernet.in"
+  },
+  {
+    "name": "University of Rajasthan",
+    "state": "Rajasthan",
+    "domain": "uniraj.org"
+  },
+  {
+    "name": "Shivaji University",
+    "state": "India",
+    "domain": "unishivaji.ac.in"
+  },
+  {
+    "name": "University of Madras",
+    "state": "Tamil Nadu",
+    "domain": "unom.ac.in"
+  },
+  {
+    "name": "University of Hyderabad",
+    "state": "Telangana",
+    "domain": "uohyd.ernet.in"
+  },
+  {
+    "name": "University of Kota",
+    "state": "India",
+    "domain": "uok.ac.in"
+  },
+  {
+    "name": "University of Roorkee",
+    "state": "India",
+    "domain": "uor.org"
+  },
+  {
+    "name": "Uttarakhand Open University",
+    "state": "Uttarakhand",
+    "domain": "uou.ac.in"
+  },
+  {
+    "name": "Uttar Pradesh Technical University",
+    "state": "Uttar Pradesh",
+    "domain": "uptu.ac.in"
+  },
+  {
+    "name": "Utkal University",
+    "state": "India",
+    "domain": "utkaluniv.org"
+  },
+  {
+    "name": "VBS Purvanchal University",
+    "state": "India",
+    "domain": "vbspu.ac.in"
+  },
+  {
+    "name": "Vinoba Bhave University",
+    "state": "India",
+    "domain": "vbu.co.in"
+  },
+  {
+    "name": "Vidyasagar University",
+    "state": "India",
+    "domain": "vidyasagar.ac.in"
+  },
+  {
+    "name": "Vignan University",
+    "state": "India",
+    "domain": "vignanuniversity.org"
+  },
+  {
+    "name": "Vikram University",
+    "state": "India",
+    "domain": "vikramuniversity.org"
+  },
+  {
+    "name": "Vinayaka Mission's Research Foundation-Deemed University",
+    "state": "India",
+    "domain": "vinayakamissions.com"
+  },
+  {
+    "name": "Visva-Bharati University",
+    "state": "India",
+    "domain": "visva-bharati.ac.in"
+  },
+  {
+    "name": "Vellore Institute of Technology",
+    "state": "Tamil Nadu",
+    "domain": "vit.ac.in"
+  },
+  {
+    "name": "Veer Kunwar Singh University",
+    "state": "India",
+    "domain": "vksu-ara.org"
+  },
+  {
+    "name": "Vardhaman Mahaveer Open University",
+    "state": "India",
+    "domain": "vmou.ac.in"
+  },
+  {
+    "name": "Visvesvaraya National Institute of Technology",
+    "state": "Maharashtra",
+    "domain": "vnitnagpur.ac.in"
+  },
+  {
+    "name": "Veer Surendra Sai University of Technology",
+    "state": "India",
+    "domain": "vssut.ac.in"
+  },
+  {
+    "name": "Visvesvaraya Technological University",
+    "state": "Karnataka",
+    "domain": "vtu.ac.in"
+  },
+  {
+    "name": "West Bengal University of Animal and Fishery Sciences",
+    "state": "West Bengal",
+    "domain": "wbuafs.nic.in"
+  },
+  {
+    "name": "West Bengal University of Technology",
+    "state": "West Bengal",
+    "domain": "wbut.net"
+  },
+  {
+    "name": "Yashawantrao Chavan Maharashtra Open University",
+    "state": "India",
+    "domain": "ycmou.com"
+  },
+  {
+    "name": "Dr. YS Parmar University of Horticulture and Forestry",
+    "state": "India",
+    "domain": "ysparmaruniversity.org"
+  },
+  {
+    "name": "Charotar University of Science and Technology",
+    "state": "India",
+    "domain": "charusat.ac.in"
+  },
+  {
+    "name": "Navrachana University",
+    "state": "Gujarat",
+    "domain": "nuv.ac.in"
+  },
+  {
+    "name": "Atal Bihari Vajpayee Indian Institute of Information Technology and Management, Gwalior",
+    "state": "Madhya Pradesh",
+    "domain": "iiitm.ac.in"
+  },
+  {
+    "name": "COER University Roorkee",
+    "state": "Uttarakhand",
+    "domain": "coeruniversity.ac.in"
+  },
+  {
+    "name": "IIT Bhubaneswar",
+    "state": "Odisha",
+    "domain": "iitbbs.ac.in"
+  },
+  {
+    "name": "SRM University",
+    "state": "Andhra Pradesh",
+    "domain": "srmap.edu.in"
+  },
+  {
+    "name": "KIET Group of Institutions",
+    "state": "India",
+    "domain": "kiet.edu"
+  },
+  {
+    "name": "Ramaiah University of Applied Sciences",
+    "state": "India",
+    "domain": "msruas.ac.in"
+  },
+  {
+    "name": "Uttaranchal University",
+    "state": "Uttarakhand",
+    "domain": "uumail.in"
+  },
+  {
+    "name": "University College, Thiruvananthapuram",
+    "state": "Kerala",
+    "domain": "universitycollege.ac.in"
+  },
+  {
+    "name": "GSFC University",
+    "state": "India",
+    "domain": "gsfcuniversity.ac.in"
+  },
+  {
+    "name": "Anurag University",
+    "state": "India",
+    "domain": "anurag.edu.in"
+  },
+  {
+    "name": "Bishop Herber College",
+    "state": "India",
+    "domain": "bhc.edu.in"
+  },
+  {
+    "name": "Panimalar Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "panimalar.ac.in"
+  },
+  {
+    "name": "Rajalakshmi Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "rajalakshmi.org"
+  },
+  {
+    "name": "Rajagiri School of Engineering and Technology",
+    "state": "Kerala",
+    "domain": "rajagiritech.edu.in"
+  },
+  {
+    "name": "St Joseph's College Of Engineering",
+    "state": "Tamil Nadu",
+    "domain": "stjosephs.ac.in"
+  },
+  {
+    "name": "St Joseph's Institute Of Technology",
+    "state": "Tamil Nadu",
+    "domain": "stjosephstechnology.ac.in"
+  },
+  {
+    "name": "Sri Sivasubramaniya Nadar Institutions",
+    "state": "Tamil Nadu",
+    "domain": "ssn.edu.in"
+  },
+  {
+    "name": "Saveetha Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "saveetha.ac.in"
+  },
+  {
+    "name": "Sri Venkateswara College of Engineering",
+    "state": "Tamil Nadu",
+    "domain": "svce.ac.in"
+  },
+  {
+    "name": "Easwari Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "srmeaswari.ac.in"
+  },
+  {
+    "name": "Jeppiar Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "jeppiaarcollege.org"
+  },
+  {
+    "name": "Rajalakshmi Institute of Technology",
+    "state": "Tamil Nadu",
+    "domain": "ritchennai.org"
+  },
+  {
+    "name": "Saveetha School of Engineering",
+    "state": "Tamil Nadu",
+    "domain": "saveethaengineering.com"
+  },
+  {
+    "name": "Saveetha University",
+    "state": "Tamil Nadu",
+    "domain": "saveetha.com"
+  },
+  {
+    "name": "KCG College of Technology",
+    "state": "Tamil Nadu",
+    "domain": "kcgcollege.ac.in"
+  },
+  {
+    "name": "Hindustan Institute of Technology and Science",
+    "state": "Tamil Nadu",
+    "domain": "hindustanuniv.ac.in"
+  },
+  {
+    "name": "Chennai Institute of Technology",
+    "state": "Tamil Nadu",
+    "domain": "citchennai.edu.in"
+  },
+  {
+    "name": "Sri Sai Ram Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "sairam.edu.in"
+  },
+  {
+    "name": "Loyola-ICAM College of Engineering and Technology",
+    "state": "Tamil Nadu",
+    "domain": "licet.ac.in"
+  },
+  {
+    "name": "Sri Sai Ram Institute of Technology",
+    "state": "Tamil Nadu",
+    "domain": "sairamit.edu.in"
+  },
+  {
+    "name": "RMK Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "rmkec.ac.in"
+  },
+  {
+    "name": "RMK College of Engineering and Technology",
+    "state": "Tamil Nadu",
+    "domain": "rmkcet.ac.in"
+  },
+  {
+    "name": "RMD Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "rmd.ac.in"
+  },
+  {
+    "name": "Velammal Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "velammal.edu.in"
+  },
+  {
+    "name": "Velammal Institute of Technology",
+    "state": "Tamil Nadu",
+    "domain": "velammalitech.edu.in"
+  },
+  {
+    "name": "Prathyusha Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "prathyusha.edu.in"
+  },
+  {
+    "name": "Alpha College of Engineering",
+    "state": "Tamil Nadu",
+    "domain": "alphagroup.edu"
+  },
+  {
+    "name": "SA Engineering College",
+    "state": "Tamil Nadu",
+    "domain": "saec.ac.in"
+  },
+  {
+    "name": "Sister Nivedita University",
+    "state": "India",
+    "domain": "snuniv.ac.in"
+  },
+  {
+    "name": "JIS University",
+    "state": "India",
+    "domain": "jisuniversity.ac.in"
+  },
+  {
+    "name": "JIS College of Engineering",
+    "state": "India",
+    "domain": "jiscollege.ac.in"
+  },
+  {
+    "name": "Narula Institute of Technology",
+    "state": "India",
+    "domain": "nit.ac.in"
+  },
+  {
+    "name": "Guru Nanak Institute of Technology",
+    "state": "India",
+    "domain": "gnit.ac.in"
+  },
+  {
+    "name": "Guru Nanak Institute of Hotel Management",
+    "state": "India",
+    "domain": "gnihm.ac.in"
+  },
+  {
+    "name": "Guru Nanak Institute of Pharmaceutical Science & Technology",
+    "state": "India",
+    "domain": "gnipst.ac.in"
+  },
+  {
+    "name": "Guru Nanak Institute of Dental Sciences & Research",
+    "state": "India",
+    "domain": "gnidsr.ac.in"
+  },
+  {
+    "name": "Dr. Sudhir Chandra Sur Institute of Technology & Sports Complex",
+    "state": "India",
+    "domain": "surtech.edu.in"
+  },
+  {
+    "name": "JIS Institute of Advanced Studies & Research",
+    "state": "India",
+    "domain": "jisiasr.org"
+  },
+  {
+    "name": "JIS School of Medical Science & Research",
+    "state": "India",
+    "domain": "jismsr.org"
+  },
+  {
+    "name": "JIS Institute of Pharmacy",
+    "state": "India",
+    "domain": "jisiop.org"
+  },
+  {
+    "name": "JIS School of Polytechnic",
+    "state": "India",
+    "domain": "jissp.ac.in"
+  },
+  {
+    "name": "Greater Kolkata College of Engineering & Management",
+    "state": "India",
+    "domain": "gkcem.ac.in"
+  },
+  {
+    "name": "Chandil Polytechnic School",
+    "state": "India",
+    "domain": "chandilpolytechnic.org"
+  },
+  {
+    "name": "Gola Polytechnic School",
+    "state": "India",
+    "domain": "golapolytechnic.org"
+  },
+  {
+    "name": "Asansol Engineering College",
+    "state": "India",
+    "domain": "aecwb.edu.in"
+  },
+  {
+    "name": "Aditya University",
+    "state": "India",
+    "domain": "aditya.ac.in"
+  },
+  {
+    "name": "Assam Down Town University",
+    "state": "India",
+    "domain": "adtu.in"
+  },
+  {
+    "name": "Kalinga Institute of Industrial Technology (KIIT)",
+    "state": "India",
+    "domain": "kiit.ac.in"
+  },
+  {
+    "name": "Sharda University",
+    "state": "India",
+    "domain": "sharda.ac.in"
+  },
+  {
+    "name": "Shri Jagdishprasad Jhabarmal Tibrewala University",
+    "state": "Rajasthan",
+    "domain": "jjtu.ac.in"
+  },
+  {
+    "name": "Singhania University",
+    "state": "Rajasthan",
+    "domain": "singhaniauniversity.ac.in"
+  },
+  {
+    "name": "Manav Rachna University",
+    "state": "Haryana",
+    "domain": "manavrachna.edu.in"
+  },
+  {
+    "name": "MIT World Peace University",
+    "state": "Maharashtra",
+    "domain": "mitwpu.edu.in"
+  },
+  {
+    "name": "Technique Polytechnic Institute",
+    "state": "West Bengal",
+    "domain": "techniqueedu.com"
+  },
+  {
+    "name": "Indian Institute Of Technology–Ropar (IIT–Ropar)",
+    "state": "Punjab",
+    "domain": "iitrpr.ac.in"
+  },
+  {
+    "name": "Kaloji Narayana Rao University of Health Sciences",
+    "state": "Telangana",
+    "domain": "knruhs.telangana.gov.in"
+  },
+  {
+    "name": "Mahatma Gandhi University, Nalgonda",
+    "state": "Telangana",
+    "domain": "mguniversity.ac.in"
+  },
+  {
+    "name": "Nizam’s Institute of Medical Sciences",
+    "state": "Telangana",
+    "domain": "nims.edu.in"
+  },
+  {
+    "name": "Palamuru University",
+    "state": "Telangana",
+    "domain": "palamuruuniversity.ac.in"
+  },
+  {
+    "name": "Professor Jayashankar Telangana State Agricultural University",
+    "state": "Telangana",
+    "domain": "pjtau.edu.in"
+  },
+  {
+    "name": "P. V. Narasimha Rao Telangana Veterinary University",
+    "state": "Telangana",
+    "domain": "tsvu.nic.in"
+  },
+  {
+    "name": "Satavahana University",
+    "state": "Telangana",
+    "domain": "satavahana.ac.in"
+  },
+  {
+    "name": "Sri Konda Laxman Telangana State Horticultural University",
+    "state": "Telangana",
+    "domain": "skltshu.ac.in"
+  },
+  {
+    "name": "Telangana University",
+    "state": "Telangana",
+    "domain": "telanganauniversity.ac.in"
+  },
+  {
+    "name": "Chitkara University",
+    "state": "Himachal Pradesh",
+    "domain": "chitkara.edu.in"
+  },
+  {
+    "name": "St. Joseph's College of Commerce",
+    "state": "Karnataka",
+    "domain": "sjcc.edu.in"
+  },
+  {
+    "name": "REVA University",
+    "state": "Karnataka",
+    "domain": "reva.edu.in"
+  }
+]

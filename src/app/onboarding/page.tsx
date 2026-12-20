@@ -74,6 +74,7 @@ export default function OnboardingPage() {
   // Step 4: Optional map address search
   const [mapSearchQuery, setMapSearchQuery] = useState("");
   const [searchingMapPlace, setSearchingMapPlace] = useState(false);
+  const [geocodingCollege, setGeocodingCollege] = useState(false);
   const [mapSearchError, setMapSearchError] = useState<string | null>(null);
 
   // Step 5: Delivery address
@@ -202,6 +203,62 @@ export default function OnboardingPage() {
       pincode: updatedPincode,
       source: "manual-pin",
     });
+  };
+
+  const handleProceedToMap = async () => {
+    if (!draftCollege || !draftCampus) return;
+    if (draftCampus.lat !== 0 || draftCampus.lng !== 0) {
+      setStep(4);
+      return;
+    }
+
+    setGeocodingCollege(true);
+    setMapSearchQuery(draftCollege.name);
+    let resolvedLat = 28.6139;
+    let resolvedLng = 77.209;
+    let resolvedAddress = draftCampus.fullAddress;
+    let resolvedCity = draftCampus.city;
+    let resolvedState = draftCampus.state;
+    let resolvedPincode = draftCampus.pincode;
+
+    try {
+      const queries = [
+        `${draftCollege.name}, ${draftCampus.state || "India"}`,
+        draftCampus.state && draftCampus.state !== "India"
+          ? `${draftCampus.state}, India`
+          : draftCollege.name,
+      ];
+      for (const q of queries) {
+        const res = await fetch(`/api/geo/search?q=${encodeURIComponent(q)}`);
+        if (res.ok) {
+          const payload = await res.json();
+          const first = payload?.data?.[0];
+          if (first && Number.isFinite(first.lat) && Number.isFinite(first.lng)) {
+            resolvedLat = first.lat;
+            resolvedLng = first.lng;
+            resolvedAddress = first.formattedAddress || resolvedAddress;
+            resolvedCity = first.city || resolvedCity;
+            resolvedState = first.state || resolvedState;
+            resolvedPincode = first.pincode || resolvedPincode;
+            break;
+          }
+        }
+      }
+    } catch {
+      // User can refine coordinates on the map in Step 4
+    } finally {
+      setDraftCampus({
+        ...draftCampus,
+        lat: resolvedLat,
+        lng: resolvedLng,
+        fullAddress: resolvedAddress,
+        city: resolvedCity,
+        state: resolvedState,
+        pincode: resolvedPincode,
+      });
+      setGeocodingCollege(false);
+      setStep(4);
+    }
   };
 
   const handleSearchMapPlace = async () => {
@@ -514,11 +571,12 @@ export default function OnboardingPage() {
               <ArrowLeft className="mr-1 h-4 w-4" /> Change College
             </Button>
             <Button
-              disabled={!draftCampus}
-              onClick={() => setStep(4)}
+              disabled={!draftCampus || geocodingCollege}
+              onClick={handleProceedToMap}
               className="gap-1.5"
             >
-              Confirm Location on Map <ArrowRight className="h-4 w-4" />
+              {geocodingCollege ? "Locating Campus..." : "Confirm Location on Map"}{" "}
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
         </Card>

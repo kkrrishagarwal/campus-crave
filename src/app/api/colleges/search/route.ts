@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { searchVerifiedColleges } from "@/lib/colleges/catalog";
+import { searchAllIndianColleges } from "@/lib/colleges/catalog";
 import { getServerGeoEnv } from "@/lib/env";
 import type { CollegeRecord } from "@/types/college";
 
@@ -48,7 +48,7 @@ export async function GET(req: Request) {
   const cleanQ = rawQ.replace(/[.,;]+$/g, "").trim();
   const includeLive = searchParams.get("live") !== "0";
 
-  const catalogMatches = searchVerifiedColleges(cleanQ);
+  const catalogMatches = searchAllIndianColleges(cleanQ);
 
   if (!includeLive || cleanQ.length < 3) {
     return NextResponse.json({

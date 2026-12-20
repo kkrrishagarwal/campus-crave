@@ -1,3 +1,4 @@
+import indiaUniversities from "./india-universities.json";
 import type { CollegeRecord } from "@/types/college";
 
 /**
@@ -1082,4 +1083,65 @@ export function searchVerifiedColleges(query: string): CollegeRecord[] {
 
     return tokens.every((token) => haystack.includes(token));
   });
+}
+
+interface DirectoryEntry {
+  name: string;
+  state: string;
+  domain: string;
+}
+
+export function searchAllIndianColleges(query: string): CollegeRecord[] {
+  const verifiedMatches = searchVerifiedColleges(query);
+  const cleaned = query
+    .trim()
+    .toLowerCase()
+    .replace(/[.,;()/]+/g, " ");
+  const tokens = cleaned.split(/\s+/).filter(Boolean);
+
+  const seenNames = new Set(
+    verifiedMatches.map((c) => c.name.toLowerCase())
+  );
+
+  const directoryMatches: CollegeRecord[] = [];
+  for (let idx = 0; idx < (indiaUniversities as DirectoryEntry[]).length; idx++) {
+    const entry = (indiaUniversities as DirectoryEntry[])[idx];
+    const lowerName = entry.name.toLowerCase();
+    if (seenNames.has(lowerName)) continue;
+
+    if (tokens.length > 0) {
+      const haystack = `${entry.name} ${entry.state} ${entry.domain}`.toLowerCase();
+      if (!tokens.every((t) => haystack.includes(t))) continue;
+    }
+
+    seenNames.add(lowerName);
+    const id = `col-dir-${idx}`;
+    const stateOrCity = entry.state || "India";
+    directoryMatches.push({
+      id,
+      name: entry.name,
+      shortName: entry.name,
+      universityAffiliation: entry.domain
+        ? `Indian University Directory (${entry.domain})`
+        : "Indian University Directory",
+      campuses: [
+        {
+          id: `camp-dir-${idx}`,
+          collegeId: id,
+          campusName: stateOrCity !== "India" ? `${stateOrCity} Campus` : "Main Campus",
+          city: stateOrCity,
+          state: stateOrCity,
+          pincode: "",
+          fullAddress: `${entry.name}, ${stateOrCity}, India`,
+          lat: 0,
+          lng: 0,
+          source: "osm",
+        },
+      ],
+    });
+
+    if (verifiedMatches.length + directoryMatches.length >= 60) break;
+  }
+
+  return [...verifiedMatches, ...directoryMatches];
 }
