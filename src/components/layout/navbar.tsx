@@ -138,6 +138,7 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
                   <img
                     src={authUser.avatarUrl}
                     alt={authUser.fullName || "User"}
+                    referrerPolicy="no-referrer"
                     className="h-5 w-5 rounded-full object-cover"
                   />
                 ) : null}

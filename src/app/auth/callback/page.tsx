@@ -41,21 +41,26 @@ function AuthCallbackContent() {
       }
 
       try {
-        const code = searchParams.get("code");
-        if (code) {
-          const { error: exchangeError } =
-            await supabase.auth.exchangeCodeForSession(code);
-          if (exchangeError) {
-            throw exchangeError;
-          }
-        }
-
-        const {
+        // detectSessionInUrl: true may already exchange the PKCE code on init
+        let {
           data: { session },
           error: sessionError,
         } = await supabase.auth.getSession();
 
-        if (sessionError) throw sessionError;
+        const code = searchParams.get("code");
+        if (!session?.user && code) {
+          const { error: exchangeError } =
+            await supabase.auth.exchangeCodeForSession(code);
+          const refreshed = await supabase.auth.getSession();
+          session = refreshed.data.session;
+          sessionError = refreshed.error;
+
+          if (exchangeError && !session?.user) {
+            throw exchangeError;
+          }
+        }
+
+        if (sessionError && !session?.user) throw sessionError;
         if (!session?.user) {
           throw new Error("Could not establish an authenticated session.");
         }
