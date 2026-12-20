@@ -11,6 +11,7 @@ import {
   Home,
   MapPin,
   Search,
+  User,
 } from "lucide-react";
 import { CampusMap } from "@/components/geo/campus-map";
 import { Badge } from "@/components/ui/badge";
@@ -35,12 +36,13 @@ import type {
   DiscoveryRadiusKm,
 } from "@/types/college";
 
-const STAGES = [
-  "Welcome",
+const STEPS = [
+  "Full Name",
   "Select College",
-  "Confirm Campus",
+  "Select Campus",
+  "Confirm Location",
   "Delivery Address",
-  "Launch Discovery",
+  "Save & Enter OROVA",
 ] as const;
 
 export default function OnboardingPage() {
@@ -49,12 +51,12 @@ export default function OnboardingPage() {
   const selectedCollege = useAppStore((s) => s.selectedCollege);
   const selectedCampus = useAppStore((s) => s.selectedCampus);
   const discoveryRadiusKm = useAppStore((s) => s.discoveryRadiusKm);
-  const setCollegeDiscovery = useAppStore((s) => s.setCollegeDiscovery);
-  const completeOnboarding = useAppStore((s) => s.completeOnboarding);
-  const addAddress = useAppStore((s) => s.addAddress);
-  const profile = useAppStore((s) => s.profile);
+  const saveOnboardingProfile = useAppStore((s) => s.saveOnboardingProfile);
 
-  const [stage, setStage] = useState<number>(1);
+  const [step, setStep] = useState<number>(1);
+  const [fullName, setFullName] = useState(authUser?.fullName ?? "");
+  const [nameError, setNameError] = useState<string | null>(null);
+
   const [collegeQuery, setCollegeQuery] = useState("");
   const [colleges, setColleges] = useState<CollegeRecord[]>(VERIFIED_COLLEGES);
   const [searchingColleges, setSearchingColleges] = useState(false);
@@ -69,14 +71,22 @@ export default function OnboardingPage() {
     discoveryRadiusKm ?? 3
   );
 
-  // Stage 4: Optional separate delivery address
+  // Step 5: Delivery address
   const [addressType, setAddressType] = useState<AddressType>("hostel");
   const [addrLabel, setAddrLabel] = useState("My Hostel Room");
   const [hostelOrBlock, setHostelOrBlock] = useState("");
   const [roomOrLandmark, setRoomOrLandmark] = useState("");
-  const [phone, setPhone] = useState(authUser?.phone || profile.phone || "");
+  const [phone, setPhone] = useState(authUser?.phone ?? "");
   const [addrError, setAddrError] = useState<string | null>(null);
-  const [addressSaved, setAddressSaved] = useState(false);
+
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (authUser?.fullName && !fullName) {
+      setFullName(authUser.fullName);
+    }
+  }, [authUser?.fullName, fullName]);
 
   useEffect(() => {
     const q = collegeQuery.trim();
@@ -130,7 +140,7 @@ export default function OnboardingPage() {
     });
   };
 
-  const handleSaveInitialAddress = () => {
+  const handleValidateStep5 = () => {
     setAddrError(null);
     const parsed = addressSchema.safeParse({
       label: addrLabel,
@@ -143,39 +153,58 @@ export default function OnboardingPage() {
       setAddrError(parsed.error.issues[0]?.message ?? "Check address fields.");
       return;
     }
-    addAddress({
-      ...parsed.data,
-      city: draftCampus.city,
-      state: draftCampus.state,
-      pincode: draftCampus.pincode,
-      isDefault: true,
-    });
-    setAddressSaved(true);
-    setStage(5);
+    setStep(6);
   };
 
-  const handleFinish = async () => {
-    setCollegeDiscovery(draftCollege, draftCampus, draftRadius);
-    await completeOnboarding();
-    router.push("/");
+  const handleCompleteOnboarding = async () => {
+    setSaveError(null);
+    setSaving(true);
+    try {
+      await saveOnboardingProfile({
+        fullName: fullName.trim(),
+        college: draftCollege,
+        campus: draftCampus,
+        radiusKm: draftRadius,
+        deliveryAddress: {
+          label: addrLabel.trim(),
+          addressType,
+          hostelOrBlock: hostelOrBlock.trim(),
+          roomOrLandmark: roomOrLandmark.trim(),
+          phone: phone.trim(),
+          city: draftCampus.city,
+          state: draftCampus.state,
+          pincode: draftCampus.pincode,
+          isDefault: true,
+        },
+      });
+      router.replace("/");
+    } catch (err) {
+      setSaveError(
+        err instanceof Error
+          ? err.message
+          : "Failed to save onboarding profile."
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-4">
-      {/* Progress Bar */}
+      {/* 6-Step Progress Bar */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
           <span>
-            Stage {stage} of {STAGES.length}: {STAGES[stage - 1]}
+            Step {step} of {STEPS.length}: {STEPS[step - 1]}
           </span>
-          <span>{Math.round((stage / STAGES.length) * 100)}%</span>
+          <span>{Math.round((step / STEPS.length) * 100)}%</span>
         </div>
-        <div className="grid grid-cols-5 gap-1.5">
-          {STAGES.map((label, idx) => (
+        <div className="grid grid-cols-6 gap-1.5">
+          {STEPS.map((label, idx) => (
             <div
               key={label}
               className={`h-2 rounded-full transition-colors ${
-                idx + 1 <= stage ? "bg-primary" : "bg-muted"
+                idx + 1 <= step ? "bg-primary" : "bg-muted"
               }`}
               title={label}
             />
@@ -183,52 +212,63 @@ export default function OnboardingPage() {
         </div>
       </div>
 
-      {/* Stage 1: Welcome */}
-      {stage === 1 ? (
+      {/* Step 1: Enter Full Name */}
+      {step === 1 ? (
         <Card>
           <CardHeader>
             <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <GraduationCap className="h-6 w-6" />
+              <User className="h-6 w-6" />
             </div>
-            <CardTitle className="text-2xl">
-              Welcome to OROVA{authUser ? `, ${authUser.fullName}` : ""}!
-            </CardTitle>
+            <CardTitle className="text-2xl">Welcome to OROVA</CardTitle>
             <CardDescription>
-              Let&apos;s set up your college campus so we can discover nearby
-              Indian restaurants around you.
+              Good food. Great company. Confirm your name to personalize your
+              campus profile ({authUser?.email}).
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>
-              <strong>1. College Location = Restaurant Discovery:</strong> We
-              use your confirmed campus coordinates and chosen radius (1–10 km)
-              to find nearby restaurants.
-            </p>
-            <p>
-              <strong>2. Delivery Address = Separate Drop-Off:</strong> Your
-              hostel, PG, or home address is stored separately so food always
-              arrives where you actually are.
-            </p>
+          <CardContent className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="ob-fullname">Full Name</Label>
+              <Input
+                id="ob-fullname"
+                value={fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  setNameError(null);
+                }}
+                placeholder="Enter your full name"
+              />
+              {nameError ? (
+                <p className="text-xs text-destructive">{nameError}</p>
+              ) : null}
+            </div>
           </CardContent>
           <CardFooter>
-            <Button onClick={() => setStage(2)} className="gap-1.5">
-              Select My College <ArrowRight className="h-4 w-4" />
+            <Button
+              onClick={() => {
+                if (fullName.trim().length < 2) {
+                  setNameError("Please enter your full name (min 2 characters).");
+                  return;
+                }
+                setStep(2);
+              }}
+              className="gap-1.5"
+            >
+              Continue to College Selection <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
         </Card>
       ) : null}
 
-      {/* Stage 2: Select College */}
-      {stage === 2 ? (
+      {/* Step 2: Search and Select College */}
+      {step === 2 ? (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Building2 className="h-5 w-5 text-primary" />
-              Search Your College or University
+              Search &amp; Select Your College
             </CardTitle>
             <CardDescription>
               Search by college name, university, city, state, or PIN code.
-              Multi-campus institutions are supported.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -248,65 +288,99 @@ export default function OnboardingPage() {
               </p>
             ) : null}
 
-            <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
-              {colleges.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  No matching college found. Try searching your city or adjust
-                  the pin manually on the map in the next step.
-                </p>
-              ) : (
-                colleges.map((col) => (
-                  <div
+            <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+              {colleges.map((col) => {
+                const isSelected = draftCollege.id === col.id;
+                return (
+                  <button
                     key={col.id}
-                    className={`rounded-lg border p-3 space-y-2 ${
-                      draftCollege.id === col.id ? "border-primary bg-primary/5" : ""
+                    type="button"
+                    onClick={() => {
+                      setDraftCollege(col);
+                      setDraftCampus(col.campuses[0]);
+                    }}
+                    className={`w-full rounded-lg border p-3 text-left transition-colors ${
+                      isSelected
+                        ? "border-primary bg-primary/5"
+                        : "hover:border-primary/40"
                     }`}
                   >
-                    <div>
-                      <p className="font-semibold text-sm">{col.name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {col.universityAffiliation}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {col.campuses.map((camp) => {
-                        const isPicked =
-                          draftCollege.id === col.id &&
-                          draftCampus.id === camp.id;
-                        return (
-                          <Button
-                            key={camp.id}
-                            type="button"
-                            size="sm"
-                            variant={isPicked ? "default" : "outline"}
-                            onClick={() => {
-                              setDraftCollege(col);
-                              setDraftCampus(camp);
-                            }}
-                          >
-                            {camp.campusName} ({camp.city})
-                          </Button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))
-              )}
+                    <p className="font-semibold text-sm">{col.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {col.universityAffiliation} • {col.campuses.length}{" "}
+                      {col.campuses.length === 1 ? "campus" : "campuses"}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
           </CardContent>
           <CardFooter className="justify-between">
-            <Button variant="outline" onClick={() => setStage(1)}>
+            <Button variant="outline" onClick={() => setStep(1)}>
               <ArrowLeft className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button onClick={() => setStage(3)} className="gap-1.5">
-              Confirm Campus on Map <ArrowRight className="h-4 w-4" />
+            <Button onClick={() => setStep(3)} className="gap-1.5">
+              Select Campus <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
         </Card>
       ) : null}
 
-      {/* Stage 3: Confirm Campus Location & Radius */}
-      {stage === 3 ? (
+      {/* Step 3: Select the Correct Campus */}
+      {step === 3 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <GraduationCap className="h-5 w-5 text-primary" />
+              Select Campus for {draftCollege.shortName}
+            </CardTitle>
+            <CardDescription>
+              Choose the exact campus where you study so nearby restaurants are
+              accurately located.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {draftCollege.campuses.map((camp) => {
+              const isPicked = draftCampus.id === camp.id;
+              return (
+                <button
+                  key={camp.id}
+                  type="button"
+                  onClick={() => setDraftCampus(camp)}
+                  className={`w-full rounded-lg border p-3.5 text-left transition-colors ${
+                    isPicked
+                      ? "border-primary bg-primary/5"
+                      : "hover:border-primary/40"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-sm">
+                      {camp.campusName}
+                    </span>
+                    <Badge variant="secondary">
+                      {camp.city}, {camp.state}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {camp.fullAddress}
+                  </p>
+                </button>
+              );
+            })}
+          </CardContent>
+          <CardFooter className="justify-between">
+            <Button variant="outline" onClick={() => setStep(2)}>
+              <ArrowLeft className="mr-1 h-4 w-4" /> Change College
+            </Button>
+            <Button onClick={() => setStep(4)} className="gap-1.5">
+              Confirm Location on Map <ArrowRight className="h-4 w-4" />
+            </Button>
+          </CardFooter>
+        </Card>
+      ) : null}
+
+      {/* Step 4: Confirm Campus Location */}
+      {step === 4 ? (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -314,8 +388,8 @@ export default function OnboardingPage() {
               Confirm Campus Location
             </CardTitle>
             <CardDescription>
-              Verify {draftCollege.shortName} — {draftCampus.campusName}. Click
-              on the map bar to fine-tune your campus pin if needed.
+              Verify {draftCollege.shortName} — {draftCampus.campusName}. Adjust
+              the pin if needed and choose your discovery radius.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -340,7 +414,7 @@ export default function OnboardingPage() {
             />
 
             <div className="space-y-2">
-              <Label>Restaurant Discovery Radius</Label>
+              <Label>Discovery Radius</Label>
               <div className="grid grid-cols-4 gap-2">
                 {([1, 3, 5, 10] as const).map((km) => (
                   <Button
@@ -357,33 +431,27 @@ export default function OnboardingPage() {
             </div>
           </CardContent>
           <CardFooter className="justify-between">
-            <Button variant="outline" onClick={() => setStage(2)}>
-              <ArrowLeft className="mr-1 h-4 w-4" /> Change College
+            <Button variant="outline" onClick={() => setStep(3)}>
+              <ArrowLeft className="mr-1 h-4 w-4" /> Back
             </Button>
-            <Button
-              onClick={() => {
-                setCollegeDiscovery(draftCollege, draftCampus, draftRadius);
-                setStage(4);
-              }}
-              className="gap-1.5"
-            >
-              Confirm Campus <ArrowRight className="h-4 w-4" />
+            <Button onClick={() => setStep(5)} className="gap-1.5">
+              Add Delivery Address <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
         </Card>
       ) : null}
 
-      {/* Stage 4: Set Initial Delivery Address or Skip */}
-      {stage === 4 ? (
+      {/* Step 5: Add Delivery Address */}
+      {step === 5 ? (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Home className="h-5 w-5 text-primary" />
-              Set Delivery Address (Separate from College)
+              Add Delivery Address
             </CardTitle>
             <CardDescription>
-              Where should food be delivered? Your hostel, PG, or home address
-              is kept separate from your campus discovery location.
+              Saved separately from your campus discovery coordinates so food is
+              delivered to your actual hostel, PG, or home.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -430,7 +498,7 @@ export default function OnboardingPage() {
                   id="ob-block"
                   value={hostelOrBlock}
                   onChange={(e) => setHostelOrBlock(e.target.value)}
-                  placeholder="e.g. Himalaya Bhavan"
+                  placeholder="e.g. Hostel 4"
                 />
               </div>
               <div className="space-y-1.5">
@@ -448,47 +516,61 @@ export default function OnboardingPage() {
               <p className="text-xs text-destructive">{addrError}</p>
             ) : null}
           </CardContent>
-          <CardFooter className="flex flex-wrap justify-between gap-2">
-            <Button variant="outline" onClick={() => setStage(3)}>
+          <CardFooter className="justify-between">
+            <Button variant="outline" onClick={() => setStep(4)}>
               <ArrowLeft className="mr-1 h-4 w-4" /> Back
             </Button>
-            <div className="flex gap-2">
-              <Button variant="ghost" onClick={() => setStage(5)}>
-                Skip for Now
-              </Button>
-              <Button onClick={handleSaveInitialAddress}>
-                Save Address &amp; Continue
-              </Button>
-            </div>
+            <Button onClick={handleValidateStep5} className="gap-1.5">
+              Review &amp; Save Profile <ArrowRight className="h-4 w-4" />
+            </Button>
           </CardFooter>
         </Card>
       ) : null}
 
-      {/* Stage 5: Open Discovery Homepage */}
-      {stage === 5 ? (
+      {/* Step 6: Save Profile & Enter OROVA */}
+      {step === 6 ? (
         <Card>
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <CardTitle className="text-2xl">You&apos;re All Set!</CardTitle>
+            <CardTitle className="text-2xl">Save Profile &amp; Enter OROVA</CardTitle>
             <CardDescription>
-              Discovering restaurants within{" "}
-              <strong>{draftRadius} km</strong> of{" "}
-              <strong>
-                {draftCollege.shortName} ({draftCampus.campusName})
-              </strong>
-              .
+              Review your details before saving to your account.
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-center text-sm text-muted-foreground">
-            {addressSaved
-              ? `Initial ${addressType} delivery address (${hostelOrBlock}, ${roomOrLandmark}) saved.`
-              : "You can add or switch delivery addresses anytime in Profile or Checkout."}
+          <CardContent className="space-y-2 text-sm">
+            <div className="rounded-lg border bg-muted/30 p-4 space-y-1.5">
+              <p>
+                <strong>Name:</strong> {fullName}
+              </p>
+              <p>
+                <strong>College:</strong> {draftCollege.name} ({draftCampus.campusName})
+              </p>
+              <p>
+                <strong>Discovery Radius:</strong> {draftRadius} km
+              </p>
+              <p>
+                <strong>Delivery Address ({addressType}):</strong> {hostelOrBlock},{" "}
+                {roomOrLandmark} ({phone})
+              </p>
+            </div>
+            {saveError ? (
+              <p className="text-xs text-destructive">{saveError}</p>
+            ) : null}
           </CardContent>
-          <CardFooter className="justify-center">
-            <Button size="lg" onClick={handleFinish} className="gap-1.5">
-              Open Restaurant Discovery <ArrowRight className="h-4 w-4" />
+          <CardFooter className="justify-between">
+            <Button variant="outline" onClick={() => setStep(5)}>
+              <ArrowLeft className="mr-1 h-4 w-4" /> Back
+            </Button>
+            <Button
+              size="lg"
+              disabled={saving}
+              onClick={handleCompleteOnboarding}
+              className="gap-1.5"
+            >
+              {saving ? "Saving Profile..." : "Save Profile & Enter OROVA"}
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </CardFooter>
         </Card>

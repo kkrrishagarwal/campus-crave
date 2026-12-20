@@ -10,7 +10,15 @@ export function getSupabaseBrowserClient(): SupabaseClient | null {
   if (!browserClient) {
     browserClient = createClient(
       env.NEXT_PUBLIC_SUPABASE_URL!,
-      env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce",
+        },
+      }
     );
   }
   return browserClient;

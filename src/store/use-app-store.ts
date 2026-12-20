@@ -1,18 +1,15 @@
 "use client";
 
+import type { User as SupabaseAuthUser } from "@supabase/supabase-js";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { VERIFIED_COLLEGES } from "@/lib/colleges/catalog";
 import { calculateBillBreakdown, PLATFORM_FEE } from "@/lib/data/pricing";
 import { persistOrder, persistOrderStatus } from "@/lib/data/repository";
 import {
-  CAMPUS_LOCATIONS,
   DEFAULT_SAVED_ADDRESSES,
-  DEFAULT_STUDENT_PROFILE,
-  SEED_ORDERS,
+  EMPTY_STUDENT_PROFILE,
 } from "@/lib/data/seed";
-import { VERIFIED_COLLEGES } from "@/lib/colleges/catalog";
-import { INDIA_PRESET_LOCATIONS } from "@/lib/geo/indian-cities";
-import type { AuthUser, CampusRecord, CollegeRecord, DiscoveryRadiusKm } from "@/types/college";
 import {
   changeSimulationSpeed,
   computeSimulationSnapshot,
@@ -21,6 +18,15 @@ import {
   restartSimulation,
   resumeSimulation,
 } from "@/lib/simulation/engine";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { upsertUserProfile } from "@/lib/supabase/profiles";
+import type {
+  AuthUser,
+  CampusRecord,
+  CollegeRecord,
+  DiscoveryRadiusKm,
+  SupabaseProfileRow,
+} from "@/types/college";
 import type { LocationRecord, MappingProviderName } from "@/types/geo";
 import type {
   CartItem,
@@ -113,19 +119,52 @@ export type SimulationControlAction =
   | "speed_normal"
   | "cancel";
 
+const DEFAULT_COLLEGE = VERIFIED_COLLEGES[0];
+const DEFAULT_CAMPUS = DEFAULT_COLLEGE.campuses[0];
+
+const DEFAULT_LOCATION_RECORD: LocationRecord = {
+  id: DEFAULT_CAMPUS.id,
+  label: `${DEFAULT_COLLEGE.shortName} (${DEFAULT_CAMPUS.campusName})`,
+  formattedAddress: DEFAULT_CAMPUS.fullAddress,
+  city: DEFAULT_CAMPUS.city,
+  state: DEFAULT_CAMPUS.state,
+  pincode: DEFAULT_CAMPUS.pincode,
+  country: "India",
+  lat: DEFAULT_CAMPUS.lat,
+  lng: DEFAULT_CAMPUS.lng,
+  source: "preset",
+  attribution: "Selected College Campus",
+};
+
 interface AppState {
   hasHydrated: boolean;
   setHasHydrated: (value: boolean) => void;
 
+  authLoading: boolean;
+  setAuthLoading: (loading: boolean) => void;
   authUser: AuthUser | null;
-  setAuthUser: (user: AuthUser | null) => void;
+  hydrateFromSupabaseAuth: (
+    supaUser: SupabaseAuthUser | null,
+    profileRow: SupabaseProfileRow | null
+  ) => void;
+  saveOnboardingProfile: (input: {
+    fullName: string;
+    college: CollegeRecord;
+    campus: CampusRecord;
+    radiusKm: DiscoveryRadiusKm;
+    deliveryAddress: Omit<SavedAddress, "id">;
+  }) => Promise<void>;
   logoutUser: () => Promise<void>;
+
   selectedCollege: CollegeRecord | null;
   selectedCampus: CampusRecord | null;
   discoveryRadiusKm: DiscoveryRadiusKm;
-  setCollegeDiscovery: (college: CollegeRecord, campus: CampusRecord, radiusKm?: DiscoveryRadiusKm) => void;
+  setCollegeDiscovery: (
+    college: CollegeRecord,
+    campus: CampusRecord,
+    radiusKm?: DiscoveryRadiusKm
+  ) => void;
   setDiscoveryRadiusKm: (radiusKm: DiscoveryRadiusKm) => void;
-  completeOnboarding: () => Promise<void>;
 
   selectedLocation: string;
   setSelectedLocation: (location: string) => void;
@@ -163,8 +202,8 @@ interface AppState {
     action: SimulationControlAction,
     nowMs?: number
   ) => void;
-  updateOrderRoute: (orderId: string, route: RoutePlan) => void;
   upsertExternalOrder: (order: Order) => void;
+  updateOrderRoute: (orderId: string, route: RoutePlan) => void;
   getOrderById: (orderId: string) => Order | undefined;
   reorderFromOrder: (
     order: Order,
@@ -185,29 +224,217 @@ export const useAppStore = create<AppState>()(
       hasHydrated: false,
       setHasHydrated: (value) => set({ hasHydrated: value }),
 
+      authLoading: true,
+      setAuthLoading: (loading) => set({ authLoading: loading }),
       authUser: null,
-      setAuthUser: (user) =>
-        set((state) => ({
-          authUser: user,
-          profile: user
-            ? {
-                ...state.profile,
-                id: user.id,
-                fullName: user.fullName,
-                email: user.email,
-                phone: user.phone,
-              }
-            : state.profile,
-        })),
-      logoutUser: async () => {
-        if (typeof fetch === "function") {
-          await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+
+      hydrateFromSupabaseAuth: (supaUser, profileRow) => {
+        if (!supaUser) {
+          set({
+            authLoading: false,
+            authUser: null,
+            profile: EMPTY_STUDENT_PROFILE,
+            savedAddresses: [],
+            selectedAddressId: null,
+            cart: [],
+            cartRestaurantId: null,
+            cartRestaurantName: null,
+            orders: [],
+            appliedPromoCode: null,
+          });
+          return;
         }
-        set({ authUser: null });
+
+        const prevUserId = get().authUser?.id;
+        const isAccountSwitch = Boolean(prevUserId && prevUserId !== supaUser.id);
+
+        const meta = (supaUser.user_metadata ?? {}) as Record<string, unknown>;
+        const googleName =
+          (typeof meta.full_name === "string" && meta.full_name) ||
+          (typeof meta.name === "string" && meta.name) ||
+          "";
+        const avatarUrl =
+          (typeof meta.avatar_url === "string" && meta.avatar_url) ||
+          (typeof meta.picture === "string" && meta.picture) ||
+          profileRow?.avatar_url ||
+          undefined;
+
+        const fullName = profileRow?.full_name || googleName;
+        const email = profileRow?.email || supaUser.email || "";
+        const phone = supaUser.phone || "";
+        const onboardingCompleted = Boolean(profileRow?.onboarding_completed);
+
+        const college =
+          VERIFIED_COLLEGES.find((c) => c.id === profileRow?.college_id) ??
+          null;
+        const campus =
+          college?.campuses.find((cp) => cp.id === profileRow?.campus_id) ??
+          college?.campuses[0] ??
+          null;
+
+        const deliveryAddr = profileRow?.delivery_address
+          ? [
+              {
+                id: `addr-primary-${supaUser.id}`,
+                ...profileRow.delivery_address,
+                isDefault: true,
+              },
+            ]
+          : isAccountSwitch
+          ? []
+          : get().savedAddresses;
+
+        set((state) => ({
+          authLoading: false,
+          authUser: {
+            id: supaUser.id,
+            fullName,
+            email,
+            phone,
+            avatarUrl,
+            onboardingCompleted,
+          },
+          selectedCollege: college ?? state.selectedCollege,
+          selectedCampus: campus ?? state.selectedCampus,
+          selectedLocation:
+            college && campus
+              ? `${college.shortName} — ${campus.campusName}`
+              : state.selectedLocation,
+          selectedLocationRecord: campus
+            ? {
+                id: campus.id,
+                label: `${college!.shortName} (${campus.campusName})`,
+                formattedAddress: campus.fullAddress,
+                city: campus.city,
+                state: campus.state,
+                pincode: campus.pincode,
+                country: "India",
+                lat: campus.lat,
+                lng: campus.lng,
+                source: campus.source === "osm" ? "osm" : "preset",
+                attribution: "Selected College Campus",
+              }
+            : state.selectedLocationRecord,
+          savedAddresses: deliveryAddr,
+          selectedAddressId: deliveryAddr[0]?.id ?? null,
+          cart: isAccountSwitch ? [] : state.cart,
+          cartRestaurantId: isAccountSwitch ? null : state.cartRestaurantId,
+          cartRestaurantName: isAccountSwitch ? null : state.cartRestaurantName,
+          orders: isAccountSwitch ? [] : state.orders,
+          appliedPromoCode: isAccountSwitch ? null : state.appliedPromoCode,
+          profile: {
+            id: supaUser.id,
+            fullName,
+            email,
+            phone: profileRow?.delivery_address?.phone || phone,
+            collegeName: college?.name || "",
+            hostelOrBlock: profileRow?.delivery_address?.hostelOrBlock || "",
+            roomNumber: profileRow?.delivery_address?.roomOrLandmark || "",
+            rollNumber: isAccountSwitch ? "" : state.profile.rollNumber,
+          },
+        }));
       },
-      selectedCollege: VERIFIED_COLLEGES[0],
-      selectedCampus: VERIFIED_COLLEGES[0].campuses[0],
+
+      saveOnboardingProfile: async ({
+        fullName,
+        college,
+        campus,
+        radiusKm,
+        deliveryAddress,
+      }) => {
+        const currentUser = get().authUser;
+        if (!currentUser) {
+          throw new Error("You must be logged in to complete onboarding.");
+        }
+
+        const savedRow = await upsertUserProfile({
+          id: currentUser.id,
+          full_name: fullName.trim(),
+          email: currentUser.email,
+          avatar_url: currentUser.avatarUrl ?? null,
+          college_id: college.id,
+          campus_id: campus.id,
+          delivery_address: {
+            label: deliveryAddress.label,
+            addressType: deliveryAddress.addressType ?? "hostel",
+            hostelOrBlock: deliveryAddress.hostelOrBlock,
+            roomOrLandmark: deliveryAddress.roomOrLandmark,
+            phone: deliveryAddress.phone,
+            instructions: deliveryAddress.instructions,
+            city: deliveryAddress.city ?? campus.city,
+            state: deliveryAddress.state ?? campus.state,
+            pincode: deliveryAddress.pincode ?? campus.pincode,
+          },
+          onboarding_completed: true,
+        });
+
+        const primaryAddress: SavedAddress = {
+          id: `addr-primary-${currentUser.id}`,
+          ...deliveryAddress,
+          isDefault: true,
+        };
+
+        set({
+          authUser: {
+            ...currentUser,
+            fullName: savedRow.full_name,
+            onboardingCompleted: true,
+          },
+          selectedCollege: college,
+          selectedCampus: campus,
+          discoveryRadiusKm: radiusKm,
+          selectedLocation: `${college.shortName} — ${campus.campusName}`,
+          selectedLocationRecord: {
+            id: campus.id,
+            label: `${college.shortName} (${campus.campusName})`,
+            formattedAddress: campus.fullAddress,
+            city: campus.city,
+            state: campus.state,
+            pincode: campus.pincode,
+            country: "India",
+            lat: campus.lat,
+            lng: campus.lng,
+            source: campus.source === "osm" ? "osm" : "preset",
+            attribution: "Selected College Campus",
+          },
+          savedAddresses: [primaryAddress],
+          selectedAddressId: primaryAddress.id,
+          profile: {
+            id: currentUser.id,
+            fullName: savedRow.full_name,
+            email: currentUser.email,
+            phone: deliveryAddress.phone,
+            collegeName: college.name,
+            hostelOrBlock: deliveryAddress.hostelOrBlock,
+            roomNumber: deliveryAddress.roomOrLandmark,
+            rollNumber: "",
+          },
+        });
+      },
+
+      logoutUser: async () => {
+        const supabase = getSupabaseBrowserClient();
+        if (supabase) {
+          await supabase.auth.signOut().catch(() => {});
+        }
+        set({
+          authLoading: false,
+          authUser: null,
+          profile: EMPTY_STUDENT_PROFILE,
+          savedAddresses: [],
+          selectedAddressId: null,
+          cart: [],
+          cartRestaurantId: null,
+          cartRestaurantName: null,
+          orders: [],
+          appliedPromoCode: null,
+        });
+      },
+
+      selectedCollege: null,
+      selectedCampus: null,
       discoveryRadiusKm: 3,
+
       setCollegeDiscovery: (college, campus, radiusKm) =>
         set((state) => ({
           selectedCollege: college,
@@ -232,43 +459,22 @@ export const useAppStore = create<AppState>()(
             collegeName: college.name,
           },
         })),
-      setDiscoveryRadiusKm: (radiusKm) => set({ discoveryRadiusKm: radiusKm }),
-      completeOnboarding: async () => {
-        if (typeof fetch === "function") {
-          await fetch("/api/auth/onboarding", { method: "POST" }).catch(() => {});
-        }
-        set((state) => ({
-          authUser: state.authUser
-            ? { ...state.authUser, onboardingCompleted: true }
-            : null,
-        }));
-      },
 
-      selectedLocation: `${VERIFIED_COLLEGES[0].shortName} — ${VERIFIED_COLLEGES[0].campuses[0].campusName}`,
+      setDiscoveryRadiusKm: (radiusKm) => set({ discoveryRadiusKm: radiusKm }),
+
+      selectedLocation: `${DEFAULT_COLLEGE.shortName} — ${DEFAULT_CAMPUS.campusName}`,
       setSelectedLocation: (location) => set({ selectedLocation: location }),
-      selectedLocationRecord: {
-        id: VERIFIED_COLLEGES[0].campuses[0].id,
-        label: `${VERIFIED_COLLEGES[0].shortName} (${VERIFIED_COLLEGES[0].campuses[0].campusName})`,
-        formattedAddress: VERIFIED_COLLEGES[0].campuses[0].fullAddress,
-        city: VERIFIED_COLLEGES[0].campuses[0].city,
-        state: VERIFIED_COLLEGES[0].campuses[0].state,
-        pincode: VERIFIED_COLLEGES[0].campuses[0].pincode,
-        country: "India",
-        lat: VERIFIED_COLLEGES[0].campuses[0].lat,
-        lng: VERIFIED_COLLEGES[0].campuses[0].lng,
-        source: "preset",
-        attribution: "Selected College Campus",
-      },
+      selectedLocationRecord: DEFAULT_LOCATION_RECORD,
       setSelectedLocationRecord: (loc) =>
         set({ selectedLocationRecord: loc, selectedLocation: loc.label }),
-      preferredProvider: "mappls",
+      preferredProvider: "osm",
       setPreferredProvider: (provider) => set({ preferredProvider: provider }),
       appliedPromoCode: null,
       setAppliedPromoCode: (code) =>
         set({ appliedPromoCode: code ? code.trim().toUpperCase() : null }),
 
       savedAddresses: DEFAULT_SAVED_ADDRESSES,
-      selectedAddressId: DEFAULT_SAVED_ADDRESSES[0].id,
+      selectedAddressId: null,
 
       addAddress: (address) => {
         const created: SavedAddress = {
@@ -409,7 +615,7 @@ export const useAppStore = create<AppState>()(
           appliedPromoCode: null,
         }),
 
-      orders: SEED_ORDERS,
+      orders: [],
       isPlacingOrder: false,
 
       placeOrder: async ({ restaurant, deliveryAddress, paymentMethod }) => {
@@ -434,8 +640,8 @@ export const useAppStore = create<AppState>()(
 
             const orderId = `ORD-${Date.now().toString().slice(-4)}${Math.floor(10 + Math.random() * 90)}`;
             const restaurantCoords = {
-              lat: restaurant.lat ?? 12.9412,
-              lng: restaurant.lng ?? 77.6198,
+              lat: restaurant.lat ?? state.selectedLocationRecord.lat,
+              lng: restaurant.lng ?? state.selectedLocationRecord.lng,
             };
             const customerCoords = {
               lat: deliveryAddress.lat ?? state.selectedLocationRecord.lat,
@@ -487,7 +693,6 @@ export const useAppStore = create<AppState>()(
               appliedPromoCode: null,
             }));
 
-            // Fetch real road route asynchronously in browser if available
             if (typeof window !== "undefined" && typeof fetch === "function") {
               const params = new URLSearchParams({
                 originLat: String(restaurantCoords.lat),
@@ -502,9 +707,7 @@ export const useAppStore = create<AppState>()(
                     get().updateOrderRoute(orderId, routePlan);
                   }
                 })
-                .catch(() => {
-                  // keep simulated fallback route
-                });
+                .catch(() => {});
             }
 
             broadcastSimulationSync(orderId);
@@ -582,7 +785,10 @@ export const useAppStore = create<AppState>()(
                   sim.playback === "paused"
                     ? resumeSimulation(sim, nowMs)
                     : restartSimulation(sim, nowMs);
-                nextStatus = computeSimulationSnapshot(nextSim, nowMs).currentStatus;
+                nextStatus = computeSimulationSnapshot(
+                  nextSim,
+                  nowMs
+                ).currentStatus;
                 break;
               case "pause":
                 nextSim = pauseSimulation(sim, nowMs);
@@ -717,7 +923,7 @@ export const useAppStore = create<AppState>()(
         };
       },
 
-      profile: DEFAULT_STUDENT_PROFILE,
+      profile: EMPTY_STUDENT_PROFILE,
 
       updateProfile: (updates) =>
         set((state) => ({
@@ -726,34 +932,37 @@ export const useAppStore = create<AppState>()(
 
       resetDemoData: () =>
         set({
-          selectedLocation: `${VERIFIED_COLLEGES[0].shortName} — ${VERIFIED_COLLEGES[0].campuses[0].campusName}`,
-          selectedLocationRecord: {
-        id: VERIFIED_COLLEGES[0].campuses[0].id,
-        label: `${VERIFIED_COLLEGES[0].shortName} (${VERIFIED_COLLEGES[0].campuses[0].campusName})`,
-        formattedAddress: VERIFIED_COLLEGES[0].campuses[0].fullAddress,
-        city: VERIFIED_COLLEGES[0].campuses[0].city,
-        state: VERIFIED_COLLEGES[0].campuses[0].state,
-        pincode: VERIFIED_COLLEGES[0].campuses[0].pincode,
-        country: "India",
-        lat: VERIFIED_COLLEGES[0].campuses[0].lat,
-        lng: VERIFIED_COLLEGES[0].campuses[0].lng,
-        source: "preset",
-        attribution: "Selected College Campus",
-      },
-          preferredProvider: "mappls",
+          selectedLocation: `${DEFAULT_COLLEGE.shortName} — ${DEFAULT_CAMPUS.campusName}`,
+          selectedLocationRecord: DEFAULT_LOCATION_RECORD,
+          preferredProvider: "osm",
           appliedPromoCode: null,
-          savedAddresses: DEFAULT_SAVED_ADDRESSES,
-          selectedAddressId: DEFAULT_SAVED_ADDRESSES[0].id,
+          savedAddresses: [],
+          selectedAddressId: null,
           cart: [],
           cartRestaurantId: null,
           cartRestaurantName: null,
-          orders: SEED_ORDERS,
-          profile: DEFAULT_STUDENT_PROFILE,
+          orders: [],
         }),
     }),
     {
       name: "orova-storage",
       storage: createJSONStorage(() => createSafeLocalStorage()),
+      partialize: (state) => ({
+        selectedCollege: state.selectedCollege,
+        selectedCampus: state.selectedCampus,
+        discoveryRadiusKm: state.discoveryRadiusKm,
+        selectedLocation: state.selectedLocation,
+        selectedLocationRecord: state.selectedLocationRecord,
+        preferredProvider: state.preferredProvider,
+        appliedPromoCode: state.appliedPromoCode,
+        savedAddresses: state.savedAddresses,
+        selectedAddressId: state.selectedAddressId,
+        cart: state.cart,
+        cartRestaurantId: state.cartRestaurantId,
+        cartRestaurantName: state.cartRestaurantName,
+        orders: state.orders,
+        profile: state.profile,
+      }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

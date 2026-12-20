@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -29,24 +28,12 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
   const router = useRouter();
   const hasHydrated = useAppStore((s) => s.hasHydrated);
   const authUser = useAppStore((s) => s.authUser);
-  const setAuthUser = useAppStore((s) => s.setAuthUser);
   const logoutUser = useAppStore((s) => s.logoutUser);
   const selectedCollege = useAppStore((s) => s.selectedCollege);
   const selectedCampus = useAppStore((s) => s.selectedCampus);
   const cartCount = useAppStore((s) =>
     s.cart.reduce((sum, item) => sum + item.quantity, 0)
   );
-
-  useEffect(() => {
-    fetch("/api/auth/session")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { user?: typeof authUser } | null) => {
-        if (data?.user) {
-          setAuthUser(data.user);
-        }
-      })
-      .catch(() => {});
-  }, [setAuthUser]);
 
   const navLinks = [
     { href: "/", label: "Discover", icon: Compass },
@@ -72,7 +59,7 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
             </div>
           </Link>
 
-          {hasHydrated && selectedCollege ? (
+          {hasHydrated && authUser && selectedCollege ? (
             <Link
               href="/onboarding"
               title="Change college campus"
@@ -95,60 +82,69 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
         </div>
 
         <nav className="flex items-center gap-1 sm:gap-1.5">
-          {navLinks.map((link) => {
-            const Icon = link.icon;
-            const isActive =
-              link.href === "/"
-                ? pathname === "/" || pathname.startsWith("/restaurants")
-                : pathname.startsWith(link.href);
+          {authUser ? (
+            <>
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/" || pathname.startsWith("/restaurants")
+                    : pathname.startsWith(link.href);
 
-            return (
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                      isActive
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span className="hidden md:inline">{link.label}</span>
+                  </Link>
+                );
+              })}
+
               <Link
-                key={link.href}
-                href={link.href}
+                href="/cart"
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
-                  isActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                  "ml-1 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors",
+                  pathname.startsWith("/cart")
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "bg-card hover:bg-secondary/60"
                 )}
               >
-                <Icon className="h-4 w-4" />
-                <span className="hidden md:inline">{link.label}</span>
+                <ShoppingBag className="h-4 w-4" />
+                <Badge variant="default" className="px-1.5 py-0 text-xs">
+                  {hasHydrated ? cartCount : 0}
+                </Badge>
               </Link>
-            );
-          })}
 
-          <Link
-            href="/cart"
-            className={cn(
-              "ml-1 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors",
-              pathname.startsWith("/cart")
-                ? "border-primary bg-primary/10 text-primary"
-                : "bg-card hover:bg-secondary/60"
-            )}
-          >
-            <ShoppingBag className="h-4 w-4" />
-            <Badge variant="default" className="px-1.5 py-0 text-xs">
-              {hasHydrated ? cartCount : 0}
-            </Badge>
-          </Link>
-
-          {hasHydrated && authUser ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="gap-1 text-xs"
-              onClick={async () => {
-                await logoutUser();
-                router.push("/login");
-              }}
-              title={`Logged in as ${authUser.fullName}`}
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">Logout</span>
-            </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="gap-1.5 text-xs"
+                onClick={async () => {
+                  await logoutUser();
+                  router.replace("/login");
+                }}
+                title={`Signed in as ${authUser.fullName || authUser.email}`}
+              >
+                {authUser.avatarUrl ? (
+                  <img
+                    src={authUser.avatarUrl}
+                    alt={authUser.fullName || "User"}
+                    className="h-5 w-5 rounded-full object-cover"
+                  />
+                ) : null}
+                <LogOut className="h-3.5 w-3.5" />
+                <span className="hidden xl:inline">Logout</span>
+              </Button>
+            </>
           ) : (
             <Link href="/login">
               <Button
@@ -158,7 +154,7 @@ export function Navbar({ modeLabel, isDemoMode }: NavbarProps) {
                 className="gap-1 text-xs"
               >
                 <LogIn className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Login</span>
+                <span>Login</span>
               </Button>
             </Link>
           )}

@@ -537,37 +537,27 @@ export const SEED_MENU_ITEMS: MenuItem[] = [
   item("item-fc-5", "rest-protein-bowl", "Iced Cold Brew Black", "Beverages & Chai", "veg", 75, "18-hour steeped smooth Arabica cold brew over ice with zero sugar.", 3),
 ];
 
-export const DEFAULT_STUDENT_PROFILE: StudentProfile = {
-  id: "student-demo-1",
-  fullName: "Aarav Sharma",
-  email: "aarav.sharma@campus.edu.in",
-  phone: "9876543210",
-  collegeName: "Indian Institute of Technology Bombay",
-  hostelOrBlock: "Hostel 4 (Himalaya Bhavan)",
-  roomNumber: "B-204",
-  rollNumber: "22CS1042",
+export const EMPTY_STUDENT_PROFILE: StudentProfile = {
+  id: "",
+  fullName: "",
+  email: "",
+  phone: "",
+  collegeName: "",
+  hostelOrBlock: "",
+  roomNumber: "",
+  rollNumber: "",
 };
 
-export const DEFAULT_SAVED_ADDRESSES = [
-  {
-    id: "addr-hostel-4",
-    label: "Hostel Room",
-    hostelOrBlock: "Hostel 4 (Himalaya Bhavan)",
-    roomOrLandmark: "B-204",
-    phone: "9876543210",
-    instructions: "Leave at hostel security desk if unreachable.",
-    isDefault: true,
-  },
-  {
-    id: "addr-library",
-    label: "Library Study Spot",
-    hostelOrBlock: "Central Library",
-    roomOrLandmark: "Reading Hall 2nd Floor Gate",
-    phone: "9876543210",
-    instructions: "Call on arrival at main library steps.",
-    isDefault: false,
-  },
-];
+export const DEFAULT_SAVED_ADDRESSES: Array<{
+  id: string;
+  label: string;
+  addressType: "hostel" | "pg" | "home" | "custom";
+  hostelOrBlock: string;
+  roomOrLandmark: string;
+  phone: string;
+  instructions?: string;
+  isDefault?: boolean;
+}> = [];
 
 export const SEED_ORDERS: Order[] = [
   {

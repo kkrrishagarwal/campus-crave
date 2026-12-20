@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { forgotPasswordSchema } from "@/lib/schemas/auth";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -33,21 +34,29 @@ export default function ForgotPasswordPage() {
       return;
     }
 
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) {
+      setError("Supabase credentials are not configured.");
+      return;
+    }
+
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json.error ?? "Request failed.");
-        return;
-      }
-      setMessage(json.message);
-    } catch {
-      setError("Network error.");
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+        parsed.data.email,
+        {
+          redirectTo:
+            typeof window !== "undefined"
+              ? `${window.location.origin}/auth/callback`
+              : "https://orova-five.vercel.app/auth/callback",
+        }
+      );
+      if (resetError) throw resetError;
+      setMessage(
+        `Password reset email sent to ${parsed.data.email}. Check your inbox.`
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Reset request failed.");
     } finally {
       setLoading(false);
     }
@@ -59,7 +68,7 @@ export default function ForgotPasswordPage() {
         <CardHeader>
           <CardTitle>Reset Password</CardTitle>
           <CardDescription>
-            Enter your account email to simulate a password reset link.
+            Enter your account email to receive a password reset link.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
@@ -69,7 +78,7 @@ export default function ForgotPasswordPage() {
               <Input
                 id="fp-email"
                 type="email"
-                placeholder="you@campus.edu.in"
+                placeholder="you@college.edu.in"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
