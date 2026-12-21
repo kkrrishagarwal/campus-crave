@@ -14,6 +14,9 @@ export async function fetchUserProfile(
     .maybeSingle();
 
   if (error) {
+    if (error.code === "PGRST205") {
+      return null;
+    }
     throw new Error(`Failed to load profile: ${error.message}`);
   }
   return (data as SupabaseProfileRow | null) ?? null;
@@ -40,6 +43,11 @@ export async function upsertUserProfile(
     .single();
 
   if (error) {
+    if (error.code === "PGRST205") {
+      throw new Error(
+        "Database table 'public.profiles' is not created yet. Run supabase/migrations/002_profiles_auth.sql in your Supabase SQL Editor."
+      );
+    }
     throw new Error(`Failed to save profile: ${error.message}`);
   }
   return data as SupabaseProfileRow;
